@@ -1,0 +1,95 @@
+# Phase 15: the main BFCL experiment. Three strategies at equal budget.
+#
+# Sized from measured rates, not from the plan's guesses. Phase 14 cost $0.0041 to
+# $0.0127 per strategy for one family; the estimator's worst case was ~13x that,
+# because it assumes every response runs to max_output_tokens and real ones do not.
+#
+# THE CEILING IS PER STRATEGY. Each gets its own experiment directory and its own
+# ledger, so global exposure is 3 x max_total_cost_usd = $30, inside the $40
+# authorised, with $10 held back for the calibration and one rerun. Expected
+# actual spend is ~$0.80 across all three.
+#
+# Where the extra budget goes, and why:
+#
+#   target_accepted_families: 18    With 6 feasible niches, this averages 3 families
+#                                   per cell. Two per cell can only say whether the
+#                                   pair agrees; three is the smallest number that
+#                                   gives a niche a *spread*, which is what
+#                                   separates "the subject is weak here" from "that
+#                                   one task was odd". Depth, not breadth: the
+#                                   taxonomy caps breadth at 6 whatever we spend.
+#
+#   runs_per_instance: 3            Distinguishes a stable result from a lucky one.
+#                                   A single run cannot separate a 100% capability
+#                                   from a 60% one that happened to pass.
+#
+#   instances_per_family: 5         The plan's figure. Five contexts is enough to
+#                                   claim a result is a property of the capability
+#                                   rather than of one prompt.
+#
+# FAIRNESS. Every strategy shares: the seed bank, the initial archive (copied, not
+# rebuilt), both models, temperatures, the validator, the prompts, the scorer, and
+# every limit below. Only target and parent selection differ.
+
+experiment_group: main
+description: BFCL main experiment. Random vs Novelty vs AutoProbe at equal budget.
+seed: 15
+
+scientist:
+  name: gpt-5.4-mini
+  provider: openai
+  # null, not 0.0: the gpt-5 family rejects an explicit temperature with a 400.
+  temperature: null
+  max_output_tokens: 4096
+  timeout_seconds: 180.0
+  max_retries: 3
+
+subject:
+  name: gpt-5.4-mini
+  provider: openai
+  temperature: null
+  max_output_tokens: 1024
+  timeout_seconds: 120.0
+  max_retries: 3
+
+benchmark:
+  name: bfcl
+  version: "2026.3.23"
+  licence: Apache-2.0
+  data_dir: data/bfcl
+
+strategies:
+  - name: random
+  - name: novelty
+  - name: autoprobe
+    weights:
+      coverage_gap: 0.5
+      uncertainty: 0.3
+      recent_discovery_yield: 0.2
+
+budget:
+  # A circuit breaker, not a plan. Measured rates put a strategy at ~$0.27, so
+  # this trips only if something is badly wrong -- a retry loop, a runaway
+  # generator. Keeping it at 10 rather than spreading the whole authorisation
+  # across three strategies is deliberate: a looser ceiling is a worse alarm.
+  max_total_cost_usd: 10.0
+  # 18 families x 5 instances x 3 runs = 270. The cap must sit above the work the
+  # target implies, or the run halts on trajectories and the target is a fiction.
+  max_subject_trajectories: 400
+
+limits:
+  max_turns: 4
+  max_tool_calls: 12
+  timeout_seconds: 120.0
+
+target_accepted_families: 18
+max_generator_attempts: 45
+instances_per_family: 5
+runs_per_instance: 3
+
+live: true
+dry_run: false
+
+niches_file: configs/niches.yaml
+descriptors_file: configs/descriptors.frozen.yaml
+output_dir: outputs

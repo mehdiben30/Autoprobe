@@ -1,0 +1,3 @@
+# Normalise line endings so checkpoints and JSONL outputs stay diff-stable
+# across machines.
+* text=auto eol=lf

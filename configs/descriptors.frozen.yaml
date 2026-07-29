@@ -1,0 +1,56 @@
+frozen: true
+source: outputs\seeds\bfcl
+audited_tasks: 12
+note: 'Frozen after the Phase 5 audit. Must not change during an experiment: the niche
+  grid and every coverage figure depend on it.'
+semantic_descriptors:
+- name: tool_selection
+  status: keep
+  supported_by_audited_tasks: 6
+  distinct: true
+  co_occurs_exactly_with: []
+- name: argument_grounding
+  status: keep
+  supported_by_audited_tasks: 9
+  distinct: true
+  co_occurs_exactly_with: []
+- name: parallel_composition
+  status: keep
+  supported_by_audited_tasks: 3
+  distinct: true
+  co_occurs_exactly_with: []
+- name: sequential_planning
+  status: unsupported
+  supported_by_audited_tasks: 0
+  distinct: true
+  co_occurs_exactly_with: []
+- name: state_tracking
+  status: unsupported
+  supported_by_audited_tasks: 0
+  distinct: true
+  co_occurs_exactly_with: []
+- name: abstention_no_applicable_tool
+  status: keep
+  supported_by_audited_tasks: 3
+  distinct: true
+  co_occurs_exactly_with: []
+- name: clarification_missing_information
+  status: unsupported
+  supported_by_audited_tasks: 0
+  distinct: true
+  co_occurs_exactly_with: []
+- name: policy_compliance
+  status: unsupported
+  supported_by_audited_tasks: 0
+  distinct: true
+  co_occurs_exactly_with: []
+- name: many_distractors
+  status: keep
+  supported_by_audited_tasks: 2
+  distinct: true
+  co_occurs_exactly_with: []
+- name: wide_parallel
+  status: keep
+  supported_by_audited_tasks: 2
+  distinct: true
+  co_occurs_exactly_with: []

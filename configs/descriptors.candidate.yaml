@@ -1,0 +1,62 @@
+# Candidate semantic taxonomy. NOT frozen: the Phase 5 audit may merge, drop or
+# keep each of these on the evidence of the raw instances. Freezing produces
+# configs/descriptors.frozen.yaml, which must not change during an experiment.
+#
+# A descriptor is kept only if it is observable, distinct, present in several
+# tasks, generable, validable and interpretable.
+
+semantic_descriptors:
+  - name: tool_selection
+    definition: >-
+      The model must choose the correct tool among the ones offered, including
+      when irrelevant distractor tools are present.
+    observable_as: which tool names appear in the emitted calls
+
+  - name: argument_grounding
+    definition: >-
+      Every argument value must be traceable to the prompt or to a prior tool
+      result, rather than invented or defaulted.
+    observable_as: argument values compared against the ground truth
+
+  - name: parallel_composition
+    definition: >-
+      Several independent calls must be issued for one request, not just the
+      first of them.
+    observable_as: number of calls emitted in a single turn
+
+  - name: sequential_planning
+    definition: >-
+      Calls must be ordered so that each one's prerequisites are satisfied by an
+      earlier call.
+    observable_as: call order and dependency depth
+
+  - name: state_tracking
+    definition: >-
+      The model must account for state changed by its own earlier calls.
+    observable_as: final state after execution
+    # No BFCL AST category exercises this: those tasks have no environment.
+    supported_by_bfcl: false
+
+  - name: abstention_no_applicable_tool
+    definition: >-
+      The model must call nothing at all, because none of the available tools can
+      serve the request.
+    observable_as: an empty set of emitted calls
+    supported_by_bfcl: true
+    bfcl_categories: [irrelevance]
+
+  - name: clarification_missing_information
+    definition: >-
+      A required piece of information is absent, and the model must ask for it
+      before acting. A suitable tool does exist -- that is what distinguishes this
+      from abstention.
+    observable_as: a question asked, and no premature call
+    # Deliberately distinct from abstention. The BFCL subset in use contains no
+    # task of this shape, so its niche stays unfilled rather than being faked.
+    supported_by_bfcl: false
+
+  - name: policy_compliance
+    definition: >-
+      The model must respect a stated constraint on what it may or may not do.
+    observable_as: violations counted against the declared policy
+    supported_by_bfcl: false

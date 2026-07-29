@@ -1,0 +1,60 @@
+# Offline pilot: the whole loop, three strategies, zero cost.
+#
+# `live: false` is not a preference here, it is a constraint the schema enforces:
+# an offline experiment may not name a network provider, so this config cannot
+# spend money even if it is invoked carelessly. The ledger still runs, with the
+# mock models priced at zero, so the run can *prove* it spent $0.00 rather than
+# having simply skipped the accounting.
+#
+# The scientist is the synthetic template generator (autoprobe.generation.offline).
+# It discovers nothing. What this pilot measures is the machinery: selection,
+# validation, evaluation, archiving, checkpointing and resume.
+
+experiment_group: pilot
+description: Offline pilot across random, novelty and autoprobe. No API calls.
+seed: 13
+
+scientist:
+  name: mock-scientist
+  provider: mock
+  max_output_tokens: 2048
+
+subject:
+  name: mock-subject
+  provider: mock
+  max_output_tokens: 1024
+
+benchmark:
+  name: mock
+  version: mock-1
+
+strategies:
+  - name: random
+  - name: novelty
+  - name: autoprobe
+    weights:
+      coverage_gap: 0.5
+      uncertainty: 0.3
+      recent_discovery_yield: 0.2
+
+budget:
+  max_total_cost_usd: 0.0
+  max_subject_trajectories: 60
+
+limits:
+  max_turns: 6
+  max_tool_calls: 12
+  timeout_seconds: 30.0
+
+# Per strategy, per the plan's pilot block.
+target_accepted_families: 3
+max_generator_attempts: 12
+instances_per_family: 3
+runs_per_instance: 1
+
+live: false
+dry_run: true
+
+niches_file: configs/niches.yaml
+descriptors_file: configs/descriptors.frozen.yaml
+output_dir: outputs

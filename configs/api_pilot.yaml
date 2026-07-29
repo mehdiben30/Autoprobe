@@ -1,0 +1,71 @@
+# Minimal API pilot: the real scientist and the real subject, kept tiny.
+#
+# Purpose is inspection, not results. One family per strategy is not a
+# measurement of anything -- it is enough to read the generated tasks, check the
+# oracles are sane, and confirm the live path works before Phase 15 spends real
+# money on it.
+#
+# THE CEILING IS PER STRATEGY. Each strategy gets its own experiment directory
+# and its own ledger, so the global exposure is 3 x max_total_cost_usd. At 0.33
+# that is $0.99 across the three, inside the plan's $1.
+#
+# Running this requires passing --live explicitly. A config that merely says
+# `live: true` is not enough to send anything.
+
+experiment_group: api-pilot
+description: Minimal live pilot over BFCL. One family per strategy, for inspection.
+seed: 14
+
+scientist:
+  name: gpt-5.4-mini
+  provider: openai
+  # null, not 0.0: the gpt-5 family rejects an explicit temperature with a 400.
+  temperature: null
+  max_output_tokens: 4096
+  timeout_seconds: 120.0
+  max_retries: 3
+
+subject:
+  name: gpt-5.4-mini
+  provider: openai
+  temperature: null
+  max_output_tokens: 1024
+  timeout_seconds: 120.0
+  max_retries: 3
+
+benchmark:
+  name: bfcl
+  version: "2026.3.23"
+  licence: Apache-2.0
+  data_dir: data/bfcl
+
+strategies:
+  - name: random
+  - name: novelty
+  - name: autoprobe
+    weights:
+      coverage_gap: 0.5
+      uncertainty: 0.3
+      recent_discovery_yield: 0.2
+
+budget:
+  max_total_cost_usd: 0.33
+  max_subject_trajectories: 6
+
+limits:
+  max_turns: 4
+  max_tool_calls: 8
+  timeout_seconds: 120.0
+
+# Deliberately minimal, per the plan's Phase 14 block.
+target_accepted_families: 1
+max_generator_attempts: 2
+instances_per_family: 3
+runs_per_instance: 1
+
+live: true
+dry_run: false
+
+niches_file: configs/niches.yaml
+descriptors_file: configs/descriptors.frozen.yaml
+output_dir: outputs

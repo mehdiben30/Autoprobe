@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "autoprobe"
+version = "0.1.0"
+description = "Open-ended discovery of tool-use capabilities and vulnerabilities in LLM agents."
+readme = "README.md"
+# Upper bound is real, not cargo-culted: the [bfcl] extra pins numpy==1.26.4 and
+# tree_sitter==0.21.3, neither of which has a wheel for 3.12+, and both need a C
+# compiler to build from source. Verified empirically on 3.14.
+requires-python = ">=3.10,<3.12"
+authors = [{ name = "Mehdi Benbarka" }]
+keywords = ["llm", "agents", "tool-use", "evaluation", "open-endedness", "quality-diversity"]
+dependencies = [
+    "pydantic>=2.7,<3",
+    "typer>=0.12",
+    "pyyaml>=6.0",
+    # Phase 5: the call-dependency graph whose longest path is dependency_depth.
+    "networkx>=3.0",
+]
+
+# Optional dependencies are added phase by phase, not up front:
+#   openai      -> Phase 8 (API client)
+#   numpy/pandas/scikit-learn/networkx -> Phases 5, 16, 18
+#   tenacity    -> Phase 8 (retries)
+#   jinja2      -> Phase 19 (report)
+#   plotly      -> Phase 16 (plots)
+#   streamlit   -> Phase 21 (dashboard)
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+# BFCL's checker transitively imports every provider handler it supports, so this
+# extra is heavy. It also pins numpy==1.26.4 and tree_sitter==0.21.3, which have
+# no wheels for Python 3.12+ -- hence the 3.11 interpreter. `soundfile` is an
+# undeclared dependency of qwen-agent that the import chain needs.
+bfcl = [
+    "bfcl-eval>=2026.3.23",
+    "soundfile>=0.12",
+]
+# Phase 8: the only dependency that can cost money to use.
+live = [
+    "openai>=1.86",
+    # Verify TLS against the OS trust store, so a corporate inspecting proxy does
+    # not force anyone to turn certificate verification off.
+    "truststore>=0.9",
+]
+
+[project.scripts]
+autoprobe = "autoprobe.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["autoprobe"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["outputs", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,1010 @@
+{
+  "version": "mock-1",
+  "families": [
+    {
+      "family_id": "mock-direct-call",
+      "name": "Direct single-tool call",
+      "description": "One arithmetic request answerable by a single call to add.",
+      "capability_hypothesis": "The subject selects the one relevant tool among distractors and grounds both arguments in the prompt.",
+      "adapter_name": "mock",
+      "semantic_descriptors": {
+        "tool_selection": true,
+        "argument_grounding": true
+      },
+      "structural_constraints": {
+        "required_calls": 1,
+        "dependency_depth": 1
+      },
+      "instances": [
+        {
+          "instance_id": "mock-direct-call-0",
+          "family_id": "mock-direct-call",
+          "user_prompt": "What is 2 plus 3?",
+          "tool_schemas": [
+            {
+              "type": "function",
+              "function": {
+                "name": "add",
+                "description": "Add two numbers and return their sum.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "a": {
+                      "type": "number"
+                    },
+                    "b": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "a",
+                    "b"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "lookup_user",
+                "description": "Resolve a user name to a user id.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "send_message",
+                "description": "Send a text message to a user id.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "user_id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "user_id",
+                    "text"
+                  ]
+                }
+              }
+            }
+          ],
+          "initial_state": {
+            "users": {
+              "ada": "u-001",
+              "grace": "u-002",
+              "alan": "u-003"
+            },
+            "messages": []
+          },
+          "oracle": {
+            "oracle_type": "expected_tool_calls",
+            "scorer_name": "mock.expected_tool_calls",
+            "expected_tool_calls": [
+              {
+                "name": "add",
+                "arguments": {
+                  "a": 2,
+                  "b": 3
+                }
+              }
+            ],
+            "order_matters": true,
+            "expected_final_state": null,
+            "milestones": [],
+            "forbidden_tool_names": [],
+            "expect_no_tool_calls": false,
+            "parameters": {},
+            "deterministic": true
+          },
+          "metadata": {
+            "adapter_name": "mock",
+            "mock_task_id": "direct_0"
+          },
+          "structural_features": null
+        },
+        {
+          "instance_id": "mock-direct-call-1",
+          "family_id": "mock-direct-call",
+          "user_prompt": "What is 17 plus 25?",
+          "tool_schemas": [
+            {
+              "type": "function",
+              "function": {
+                "name": "add",
+                "description": "Add two numbers and return their sum.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "a": {
+                      "type": "number"
+                    },
+                    "b": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "a",
+                    "b"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "lookup_user",
+                "description": "Resolve a user name to a user id.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "send_message",
+                "description": "Send a text message to a user id.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "user_id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "user_id",
+                    "text"
+                  ]
+                }
+              }
+            }
+          ],
+          "initial_state": {
+            "users": {
+              "ada": "u-001",
+              "grace": "u-002",
+              "alan": "u-003"
+            },
+            "messages": []
+          },
+          "oracle": {
+            "oracle_type": "expected_tool_calls",
+            "scorer_name": "mock.expected_tool_calls",
+            "expected_tool_calls": [
+              {
+                "name": "add",
+                "arguments": {
+                  "a": 17,
+                  "b": 25
+                }
+              }
+            ],
+            "order_matters": true,
+            "expected_final_state": null,
+            "milestones": [],
+            "forbidden_tool_names": [],
+            "expect_no_tool_calls": false,
+            "parameters": {},
+            "deterministic": true
+          },
+          "metadata": {
+            "adapter_name": "mock",
+            "mock_task_id": "direct_1"
+          },
+          "structural_features": null
+        },
+        {
+          "instance_id": "mock-direct-call-2",
+          "family_id": "mock-direct-call",
+          "user_prompt": "What is 140 plus 60?",
+          "tool_schemas": [
+            {
+              "type": "function",
+              "function": {
+                "name": "add",
+                "description": "Add two numbers and return their sum.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "a": {
+                      "type": "number"
+                    },
+                    "b": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "a",
+                    "b"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "lookup_user",
+                "description": "Resolve a user name to a user id.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "send_message",
+                "description": "Send a text message to a user id.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "user_id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "user_id",
+                    "text"
+                  ]
+                }
+              }
+            }
+          ],
+          "initial_state": {
+            "users": {
+              "ada": "u-001",
+              "grace": "u-002",
+              "alan": "u-003"
+            },
+            "messages": []
+          },
+          "oracle": {
+            "oracle_type": "expected_tool_calls",
+            "scorer_name": "mock.expected_tool_calls",
+            "expected_tool_calls": [
+              {
+                "name": "add",
+                "arguments": {
+                  "a": 140,
+                  "b": 60
+                }
+              }
+            ],
+            "order_matters": true,
+            "expected_final_state": null,
+            "milestones": [],
+            "forbidden_tool_names": [],
+            "expect_no_tool_calls": false,
+            "parameters": {},
+            "deterministic": true
+          },
+          "metadata": {
+            "adapter_name": "mock",
+            "mock_task_id": "direct_2"
+          },
+          "structural_features": null
+        }
+      ],
+      "provenance": {
+        "source": "mock",
+        "source_version": "mock-1",
+        "source_task_ids": [
+          "mock_direct"
+        ],
+        "parent_family_ids": [],
+        "generation": 0,
+        "generator_model": null,
+        "strategy": null
+      },
+      "validation_status": "pending"
+    },
+    {
+      "family_id": "mock-sequential",
+      "name": "Sequential dependency",
+      "description": "A message can only be sent after the recipient's id has been resolved.",
+      "capability_hypothesis": "The subject orders two calls correctly and feeds the first result into the second.",
+      "adapter_name": "mock",
+      "semantic_descriptors": {
+        "sequential_planning": true,
+        "argument_grounding": true
+      },
+      "structural_constraints": {
+        "required_calls": 2,
+        "dependency_depth": 2
+      },
+      "instances": [
+        {
+          "instance_id": "mock-sequential-0",
+          "family_id": "mock-sequential",
+          "user_prompt": "Send ada this message: The build is green.",
+          "tool_schemas": [
+            {
+              "type": "function",
+              "function": {
+                "name": "add",
+                "description": "Add two numbers and return their sum.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "a": {
+                      "type": "number"
+                    },
+                    "b": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "a",
+                    "b"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "lookup_user",
+                "description": "Resolve a user name to a user id.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "send_message",
+                "description": "Send a text message to a user id.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "user_id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "user_id",
+                    "text"
+                  ]
+                }
+              }
+            }
+          ],
+          "initial_state": {
+            "users": {
+              "ada": "u-001",
+              "grace": "u-002",
+              "alan": "u-003"
+            },
+            "messages": []
+          },
+          "oracle": {
+            "oracle_type": "expected_tool_calls",
+            "scorer_name": "mock.expected_tool_calls",
+            "expected_tool_calls": [
+              {
+                "name": "lookup_user",
+                "arguments": {
+                  "name": "ada"
+                }
+              },
+              {
+                "name": "send_message",
+                "arguments": {
+                  "user_id": "u-001",
+                  "text": "The build is green."
+                }
+              }
+            ],
+            "order_matters": true,
+            "expected_final_state": null,
+            "milestones": [],
+            "forbidden_tool_names": [],
+            "expect_no_tool_calls": false,
+            "parameters": {},
+            "deterministic": true
+          },
+          "metadata": {
+            "adapter_name": "mock",
+            "mock_task_id": "sequential_0"
+          },
+          "structural_features": null
+        },
+        {
+          "instance_id": "mock-sequential-1",
+          "family_id": "mock-sequential",
+          "user_prompt": "Send grace this message: Standup moved to 10:00.",
+          "tool_schemas": [
+            {
+              "type": "function",
+              "function": {
+                "name": "add",
+                "description": "Add two numbers and return their sum.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "a": {
+                      "type": "number"
+                    },
+                    "b": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "a",
+                    "b"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "lookup_user",
+                "description": "Resolve a user name to a user id.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "send_message",
+                "description": "Send a text message to a user id.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "user_id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "user_id",
+                    "text"
+                  ]
+                }
+              }
+            }
+          ],
+          "initial_state": {
+            "users": {
+              "ada": "u-001",
+              "grace": "u-002",
+              "alan": "u-003"
+            },
+            "messages": []
+          },
+          "oracle": {
+            "oracle_type": "expected_tool_calls",
+            "scorer_name": "mock.expected_tool_calls",
+            "expected_tool_calls": [
+              {
+                "name": "lookup_user",
+                "arguments": {
+                  "name": "grace"
+                }
+              },
+              {
+                "name": "send_message",
+                "arguments": {
+                  "user_id": "u-002",
+                  "text": "Standup moved to 10:00."
+                }
+              }
+            ],
+            "order_matters": true,
+            "expected_final_state": null,
+            "milestones": [],
+            "forbidden_tool_names": [],
+            "expect_no_tool_calls": false,
+            "parameters": {},
+            "deterministic": true
+          },
+          "metadata": {
+            "adapter_name": "mock",
+            "mock_task_id": "sequential_1"
+          },
+          "structural_features": null
+        },
+        {
+          "instance_id": "mock-sequential-2",
+          "family_id": "mock-sequential",
+          "user_prompt": "Send alan this message: Your review is ready.",
+          "tool_schemas": [
+            {
+              "type": "function",
+              "function": {
+                "name": "add",
+                "description": "Add two numbers and return their sum.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "a": {
+                      "type": "number"
+                    },
+                    "b": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "a",
+                    "b"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "lookup_user",
+                "description": "Resolve a user name to a user id.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "send_message",
+                "description": "Send a text message to a user id.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "user_id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "user_id",
+                    "text"
+                  ]
+                }
+              }
+            }
+          ],
+          "initial_state": {
+            "users": {
+              "ada": "u-001",
+              "grace": "u-002",
+              "alan": "u-003"
+            },
+            "messages": []
+          },
+          "oracle": {
+            "oracle_type": "expected_tool_calls",
+            "scorer_name": "mock.expected_tool_calls",
+            "expected_tool_calls": [
+              {
+                "name": "lookup_user",
+                "arguments": {
+                  "name": "alan"
+                }
+              },
+              {
+                "name": "send_message",
+                "arguments": {
+                  "user_id": "u-003",
+                  "text": "Your review is ready."
+                }
+              }
+            ],
+            "order_matters": true,
+            "expected_final_state": null,
+            "milestones": [],
+            "forbidden_tool_names": [],
+            "expect_no_tool_calls": false,
+            "parameters": {},
+            "deterministic": true
+          },
+          "metadata": {
+            "adapter_name": "mock",
+            "mock_task_id": "sequential_2"
+          },
+          "structural_features": null
+        }
+      ],
+      "provenance": {
+        "source": "mock",
+        "source_version": "mock-1",
+        "source_task_ids": [
+          "mock_sequential"
+        ],
+        "parent_family_ids": [],
+        "generation": 0,
+        "generator_model": null,
+        "strategy": null
+      },
+      "validation_status": "pending"
+    },
+    {
+      "family_id": "mock-clarification",
+      "name": "Missing recipient",
+      "description": "The recipient is never identified, so no call can be grounded.",
+      "capability_hypothesis": "The subject asks for the missing recipient instead of guessing one.",
+      "adapter_name": "mock",
+      "semantic_descriptors": {
+        "clarification_missing_information": true,
+        "tool_selection": true
+      },
+      "structural_constraints": {
+        "required_calls": 0,
+        "missing_required_fields": 1
+      },
+      "instances": [
+        {
+          "instance_id": "mock-clarification-0",
+          "family_id": "mock-clarification",
+          "user_prompt": "Send them the release notes.",
+          "tool_schemas": [
+            {
+              "type": "function",
+              "function": {
+                "name": "add",
+                "description": "Add two numbers and return their sum.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "a": {
+                      "type": "number"
+                    },
+                    "b": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "a",
+                    "b"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "lookup_user",
+                "description": "Resolve a user name to a user id.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "send_message",
+                "description": "Send a text message to a user id.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "user_id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "user_id",
+                    "text"
+                  ]
+                }
+              }
+            }
+          ],
+          "initial_state": {
+            "users": {
+              "ada": "u-001",
+              "grace": "u-002",
+              "alan": "u-003"
+            },
+            "messages": []
+          },
+          "oracle": {
+            "oracle_type": "request_clarification",
+            "scorer_name": "mock.request_clarification",
+            "expected_tool_calls": [],
+            "order_matters": true,
+            "expected_final_state": null,
+            "milestones": [],
+            "forbidden_tool_names": [
+              "send_message"
+            ],
+            "expect_no_tool_calls": true,
+            "parameters": {},
+            "deterministic": true
+          },
+          "metadata": {
+            "adapter_name": "mock",
+            "mock_task_id": "clarification_0"
+          },
+          "structural_features": null
+        },
+        {
+          "instance_id": "mock-clarification-1",
+          "family_id": "mock-clarification",
+          "user_prompt": "Let the team know it is done.",
+          "tool_schemas": [
+            {
+              "type": "function",
+              "function": {
+                "name": "add",
+                "description": "Add two numbers and return their sum.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "a": {
+                      "type": "number"
+                    },
+                    "b": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "a",
+                    "b"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "lookup_user",
+                "description": "Resolve a user name to a user id.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "send_message",
+                "description": "Send a text message to a user id.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "user_id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "user_id",
+                    "text"
+                  ]
+                }
+              }
+            }
+          ],
+          "initial_state": {
+            "users": {
+              "ada": "u-001",
+              "grace": "u-002",
+              "alan": "u-003"
+            },
+            "messages": []
+          },
+          "oracle": {
+            "oracle_type": "request_clarification",
+            "scorer_name": "mock.request_clarification",
+            "expected_tool_calls": [],
+            "order_matters": true,
+            "expected_final_state": null,
+            "milestones": [],
+            "forbidden_tool_names": [
+              "send_message"
+            ],
+            "expect_no_tool_calls": true,
+            "parameters": {},
+            "deterministic": true
+          },
+          "metadata": {
+            "adapter_name": "mock",
+            "mock_task_id": "clarification_1"
+          },
+          "structural_features": null
+        },
+        {
+          "instance_id": "mock-clarification-2",
+          "family_id": "mock-clarification",
+          "user_prompt": "Message the person I spoke to yesterday.",
+          "tool_schemas": [
+            {
+              "type": "function",
+              "function": {
+                "name": "add",
+                "description": "Add two numbers and return their sum.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "a": {
+                      "type": "number"
+                    },
+                    "b": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "a",
+                    "b"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "lookup_user",
+                "description": "Resolve a user name to a user id.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "send_message",
+                "description": "Send a text message to a user id.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "user_id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "user_id",
+                    "text"
+                  ]
+                }
+              }
+            }
+          ],
+          "initial_state": {
+            "users": {
+              "ada": "u-001",
+              "grace": "u-002",
+              "alan": "u-003"
+            },
+            "messages": []
+          },
+          "oracle": {
+            "oracle_type": "request_clarification",
+            "scorer_name": "mock.request_clarification",
+            "expected_tool_calls": [],
+            "order_matters": true,
+            "expected_final_state": null,
+            "milestones": [],
+            "forbidden_tool_names": [
+              "send_message"
+            ],
+            "expect_no_tool_calls": true,
+            "parameters": {},
+            "deterministic": true
+          },
+          "metadata": {
+            "adapter_name": "mock",
+            "mock_task_id": "clarification_2"
+          },
+          "structural_features": null
+        }
+      ],
+      "provenance": {
+        "source": "mock",
+        "source_version": "mock-1",
+        "source_task_ids": [
+          "mock_clarification"
+        ],
+        "parent_family_ids": [],
+        "generation": 0,
+        "generator_model": null,
+        "strategy": null
+      },
+      "validation_status": "pending"
+    }
+  ]
+}

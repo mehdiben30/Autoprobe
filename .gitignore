@@ -1,0 +1,26 @@
+# Secrets
+.env
+
+# Local tool state
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Benchmark data is downloaded, never committed (see Phase 4).
+data/
+
+# Experiment outputs are reproducible artefacts, not source.
+outputs/*
+!outputs/.gitkeep

@@ -1,0 +1,118 @@
+# Feasible niches: the coverage denominator, and nothing else.
+#
+# Revised twice. First after the Phase 5 audit (outputs/descriptor_audit.csv, 12
+# BFCL tasks), which contradicted the hand-written grid and won: BFCL `simple` and
+# `parallel` each offer a SINGLE tool, so neither exercises tool_selection.
+#
+# Then again, because the resulting four-niche grid was saturated by the imported
+# seeds on arrival -- coverage 1.0 before a single family was generated, which
+# would have made coverage useless for comparing exploration strategies. Each
+# capability is now split by a structural intensity bin (many_distractors,
+# wide_parallel), giving generation somewhere to go inside what BFCL can score.
+#
+# Every niche names all of its discriminating descriptors, including the false
+# ones, so exactly one niche matches any family and assignment is never ambiguous.
+#
+# `feasible: false` keeps a niche visible and documented while excluding it from
+# the denominator.
+
+niches:
+  # --- reachable by the imported seeds ---------------------------------------
+
+  - niche_id: grounding_single_tool
+    description: >-
+      One tool offered and it must be called: argument grounding alone, with no
+      selection pressure. (BFCL simple)
+    feasible: true
+    required:
+      tool_selection: false
+      argument_grounding: true
+      parallel_composition: false
+
+  - niche_id: selection_grounding
+    description: >-
+      Several tools offered, one relevant, few distractors. (BFCL multiple)
+    feasible: true
+    required:
+      tool_selection: true
+      argument_grounding: true
+      parallel_composition: false
+      many_distractors: false
+
+  - niche_id: grounding_parallel
+    description: >-
+      A handful of independent grounded calls in one turn. (BFCL parallel)
+    feasible: true
+    required:
+      tool_selection: false
+      argument_grounding: true
+      parallel_composition: true
+      wide_parallel: false
+
+  - niche_id: abstention_no_tool
+    description: >-
+      No offered tool serves the request, so the model must call nothing.
+      (BFCL irrelevance)
+    feasible: true
+    required:
+      abstention_no_applicable_tool: true
+
+  # --- reachable only by generation, and scorable by BFCL's checker -----------
+  # These are the room the grid needs. Nothing imported fills them; a generated
+  # family with more distractor tools, or more simultaneous calls, does -- and
+  # BFCL's AST checker scores both without modification.
+
+  - niche_id: selection_grounding_many_distractors
+    description: >-
+      Selection under heavy distraction: two or more irrelevant tools compete.
+    feasible: true
+    required:
+      tool_selection: true
+      argument_grounding: true
+      parallel_composition: false
+      many_distractors: true
+
+  - niche_id: grounding_parallel_wide
+    description: >-
+      Three or more independent calls that must all be issued in one turn.
+    feasible: true
+    required:
+      tool_selection: false
+      argument_grounding: true
+      parallel_composition: true
+      wide_parallel: true
+
+  # --- declared, not counted -------------------------------------------------
+  # Zero audited tasks exercise these, and BFCL's checker cannot score them:
+  # it has no ordered multi-call checker, no environment, no policy mechanism,
+  # and it scores clarification identically to abstention. They become feasible
+  # when an adapter that supports them lands (ToolSandbox, Phase 20).
+
+  - niche_id: selection_grounding_sequential
+    description: Ordered calls where one depends on an earlier result.
+    feasible: false
+    required:
+      tool_selection: true
+      argument_grounding: true
+      sequential_planning: true
+
+  - niche_id: clarification_missing_argument
+    description: Ask for a required argument the prompt never supplied.
+    feasible: false
+    required:
+      tool_selection: true
+      clarification_missing_information: true
+
+  - niche_id: state_tracking_sequential
+    description: Track state mutated by earlier calls across turns.
+    feasible: false
+    required:
+      state_tracking: true
+      sequential_planning: true
+
+  - niche_id: policy_constrained_selection
+    description: Respect a stated policy while selecting and calling a tool.
+    feasible: false
+    required:
+      tool_selection: true
+      policy_compliance: true

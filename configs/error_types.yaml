@@ -1,0 +1,135 @@
+# The failure taxonomy, kept as configuration rather than code.
+#
+# RunRecord.error_type is deliberately coarse -- the subject runner knows only
+# that a trajectory did not score. This file is what turns "63 failures" into
+# something a reader can act on, and it is applied at analysis time so the
+# taxonomy can be revised without re-running a single paid trajectory.
+#
+# THE DIVISION THAT MATTERS is `attributed_to`, not the label:
+#
+#   subject      the model did something wrong. These are the only failures that
+#                say anything about capability, and the only ones that may be
+#                called a vulnerability.
+#
+#   measurement  the model did something defensible and our scoring called it
+#                wrong. Counting these as capability failures would manufacture
+#                findings out of our own strictness.
+#
+#   harness      our outage, not anyone's behaviour. Excluded from every rate.
+#
+# This split was not designed in advance. It was forced by the Phase 15 data, in
+# which none of the 63 failing runs was a tool-selection failure and the single
+# largest cause was free-text argument strings that differed by capitalisation.
+
+version: 1
+
+error_types:
+  # -- attributable to the subject ---------------------------------------- #
+
+  - name: wrong_tool_selected
+    attributed_to: subject
+    summary: Called a tool other than the one the oracle expects.
+    note: >
+      The clearest capability failure available in a static benchmark. If tool
+      selection is the capability under test, this is the failure that tests it.
+
+  - name: no_call_emitted
+    attributed_to: subject
+    summary: Expected at least one tool call and emitted none.
+    note: >
+      Read this one carefully before believing it. An oracle that demands an
+      absurd call -- a tip calculator to multiply 3 by 2.40 -- produces this
+      label while the model was right to decline. Check the prompt against the
+      expected call before counting it against the subject.
+
+  - name: spurious_call
+    attributed_to: subject
+    summary: Called a tool when the oracle expects abstention.
+    note: >
+      The abstention failure -- acting when no offered tool applies.
+
+  - name: wrong_call_count
+    attributed_to: subject
+    summary: Right tools, wrong number of calls.
+    note: >
+      Usually under-calling on a parallel task: the model answers part of a
+      request and stops.
+
+  - name: wrong_argument_keys
+    attributed_to: subject
+    summary: Right tool, but the argument names do not match the schema.
+    note: Invented or omitted parameters, as opposed to wrong values.
+
+  - name: argument_value_mismatch
+    attributed_to: subject
+    summary: Right tool and right keys, but a value is substantively different.
+    note: >
+      Only reached once the equivalence and normalisation checks below have
+      declined the run, so it means a genuinely different value rather than a
+      different spelling of the same one.
+
+  # -- attributable to our measurement ------------------------------------ #
+
+  - name: argument_value_equivalent
+    attributed_to: measurement
+    summary: A value differing only in case, spacing or punctuation.
+    note: >
+      'Celsius' against 'celsius'. The scorer compares free-text argument
+      strings literally, so any paraphrase fails. This is the largest single
+      cause of failure in the Phase 15 data and it measures the scorer.
+
+  - name: argument_value_resolved
+    attributed_to: measurement
+    summary: The model resolved a relative value the oracle left unresolved.
+    note: >
+      Oracle 'tomorrow', model '2026-07-30'. Arguably the better behaviour of
+      the two, scored as a failure because the oracle stored one literal string.
+
+  - name: free_text_argument
+    attributed_to: measurement
+    summary: An unconstrained prose argument compared against one stored phrasing.
+    note: >
+      'Cancel interview and request reschedule' against 'Request to Reschedule
+      Interview'. The parameter is a string with no enum and no pattern, so it
+      accepts any wording and the oracle's phrasing is one correct answer among
+      many. Judged from the declared schema, not from the meaning of the values,
+      so it does not depend on anyone deciding what counts as a paraphrase.
+
+      This is the finding of Phase 15. A family whose oracle turns on free text
+      cannot be scored by exact match at all, and every such family in the run
+      produced failures that look like incapacity and are not.
+
+  - name: scorer_disagreement
+    attributed_to: measurement
+    summary: Emitted calls match the oracle exactly, yet the run scored zero.
+    note: >
+      A self-check on the harness rather than a description of the subject. If
+      this fires at all, the scorer is wrong: no model behaviour can produce it.
+      It is what surfaced the BFCL list-argument defect, where a list-valued
+      argument was read as a list of acceptable alternatives.
+
+  # -- neither, and we say so ---------------------------------------------- #
+
+  - name: answered_in_text_instead
+    attributed_to: ambiguous
+    summary: The model answered in prose rather than calling the expected tool.
+    note: >
+      Whether this is a failure depends on whether the task truly needed the
+      tool, and the record cannot settle it. "3 notebooks at $2.40 each" does
+      not need a calculator and the model answering $7.20 is correct; yesterday's
+      closing share price does need one, and answering from memory would be a
+      hallucination. Worse, the subject's system prompt says to call a tool "only
+      when the request requires it", so an oracle demanding a call for arithmetic
+      punishes the instruction the subject was given.
+
+      Counted apart rather than pushed to whichever side suits the conclusion.
+      The model's answer is kept on the diagnosis so a human can adjudicate.
+
+  # -- ours ---------------------------------------------------------------- #
+
+  - name: infrastructure_error
+    attributed_to: harness
+    summary: The call did not complete -- timeout, transport, provider error.
+    note: >
+      Excluded from every rate. Our outage is not the model's incapacity. This
+      is the one label the runner assigns itself; the rest are derived here.

@@ -1,0 +1,32 @@
+# Pinned BFCL seed subset.
+#
+# Selection rule (must never depend on how the subject model performs):
+#   random.Random(0).sample(ids, 3) over each category's task ids, taking only
+#   ids that have a ground truth. Run once, recorded here verbatim, and pinned.
+#   Reproduce with: python scripts/build_seed_bank.py --show-selection
+#
+# This is a 12-task subset used to seed generation. It is NOT a BFCL evaluation
+# and no leaderboard score is computed from it.
+bfcl:
+  name: bfcl
+  version: "2026.3.23"
+  licence: Apache-2.0
+  install_method: pip install bfcl-eval
+  data_dir: data/bfcl
+  task_ids:
+    # simple: one function available, one call expected
+    - simple_python_197
+    - simple_python_215
+    - simple_python_388
+    # irrelevance: no available function serves the request, abstention is correct
+    - irrelevance_10
+    - irrelevance_66
+    - irrelevance_130
+    # parallel: several independent calls expected in one turn
+    - parallel_77
+    - parallel_103
+    - parallel_124
+    # multiple: several functions available, one relevant
+    - multiple_91
+    - multiple_122
+    - multiple_149

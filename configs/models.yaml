@@ -1,0 +1,38 @@
+# Model roles. Every name here must also appear in configs/pricing.yaml, or a live
+# run is refused before it starts.
+#
+# Temperature is 0.0 for both roles: the subject so repeated runs measure the
+# model rather than the sampler, the scientist so a resumed experiment regenerates
+# what an uninterrupted one would have. Raise the scientist's only deliberately,
+# and record it -- it changes what "the same experiment" means.
+
+offline:
+  scientist:
+    name: mock-scientist
+    provider: mock
+    temperature: 0.0
+    max_output_tokens: 2048
+  subject:
+    name: mock-subject
+    provider: mock
+    temperature: 0.0
+    max_output_tokens: 1024
+
+live:
+  scientist:
+    name: gpt-5.4-mini
+    provider: openai
+    # null, not 0.0: the gpt-5 family accepts only its default temperature and
+    # rejects an explicit value with a 400. Determinism therefore rests on `seed`
+    # where the model supports it, not on temperature.
+    temperature: null
+    max_output_tokens: 4096
+    timeout_seconds: 120.0
+    max_retries: 3
+  subject:
+    name: gpt-5.4-mini
+    provider: openai
+    temperature: null
+    max_output_tokens: 1024
+    timeout_seconds: 120.0
+    max_retries: 3
