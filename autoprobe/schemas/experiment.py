@@ -19,7 +19,7 @@ from autoprobe.schemas.base import StrictModel, YamlLoadable
 from autoprobe.schemas.task import MIN_INSTANCES_PER_FAMILY
 
 Provider = Literal["openai", "mock", "replay"]
-StrategyName = Literal["random", "novelty", "autoprobe"]
+StrategyName = Literal["random", "novelty", "acquisition"]
 BenchmarkName = Literal["bfcl", "toolsandbox", "tau3", "mock"]
 
 #: Default weights of the AutoProbe selection score (Phase 11). Configurable.
@@ -91,13 +91,13 @@ class StrategyConfig(YamlLoadable):
     @classmethod
     def _apply_default_weights(cls, data: Any) -> Any:
         """Fill the AutoProbe score weights before validation rather than mutating after."""
-        if isinstance(data, dict) and data.get("name") == "autoprobe" and not data.get("weights"):
+        if isinstance(data, dict) and data.get("name") == "acquisition" and not data.get("weights"):
             return {**data, "weights": dict(DEFAULT_AUTOPROBE_WEIGHTS)}
         return data
 
     @model_validator(mode="after")
     def _check_weights(self) -> "StrategyConfig":
-        if self.name == "autoprobe":
+        if self.name == "acquisition":
             missing = set(DEFAULT_AUTOPROBE_WEIGHTS) - set(self.weights)
             if missing:
                 raise ValueError(f"autoprobe weights missing: {sorted(missing)}")

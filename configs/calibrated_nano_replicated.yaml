@@ -1,0 +1,106 @@
+# The calibrated experiment, repeated, so a difference between strategies can be read.
+#
+# One run per strategy answers "what happened once". It cannot answer "is this
+# strategy better", because a single stochastic run has no spread to compare
+# against. Five replicates give five observations per arm -- still a small
+# sample, but a sample.
+#
+# WHAT IS HELD FIXED. Generator gpt-5.4-mini, subject gpt-5.4-nano, the
+# calibrated difficulty instruction, five instances per family, three subject
+# executions per instance, 45 generator attempts, and one frozen initial archive
+# whose digest is recorded in the group manifest and re-checked before every run.
+#
+# WHAT VARIES. The replicate seed, and the strategy. Nothing else.
+#
+# SEEDS ARE SHARED ACROSS ARMS ON PURPOSE. Replicate 3 means seed 303 for
+# uniform, novelty and acquisition alike, so a difference taken inside a
+# replicate cancels the seed. Giving each arm its own seeds would leave seed
+# variance inside every comparison.
+#
+# THE GPT-5.4-MINI PILOT IS NOT PART OF THIS. It used a different subject and the
+# pre-calibration difficulty instruction; pooling it in would mix two
+# experiments.
+
+replication:
+  name: calibrated_nano_replicated
+  repetitions: 5
+  # One per repetition, and checked to match. Raise both together to go to 10.
+  seeds: [101, 202, 303, 404, 505]
+  strategies:
+    # Written as the report names them; the loader maps uniform -> random and
+    # autoprobe -> acquisition, which are the identifiers in the code.
+    - uniform
+    - novelty
+    - autoprobe
+  # Per (replicate, strategy) run. Measured runs cost ~$0.55-0.65, so this is a
+  # circuit breaker with roughly 30% headroom, not a target.
+  max_cost_per_strategy_run_usd: 0.80
+  # 15 runs x $0.80 = $12.00 worst case, which is exactly this ceiling. The
+  # schema refuses a group ceiling below the sum of its parts.
+  max_total_cost_usd: 12.00
+  initial_archive: outputs/archives/nano/initial_archive.json
+  output_dir: outputs
+
+# ---------------------------------------------------------------------------
+# The experiment itself, identical to the calibrated single run except that the
+# seed is supplied per replicate and the budget per run by the block above.
+# ---------------------------------------------------------------------------
+
+experiment_group: calibrated-nano-replicated
+description: Calibrated nano experiment, five independent replicates per strategy.
+seed: 101
+
+scientist:
+  name: gpt-5.4-mini
+  provider: openai
+  # null, not 0.0: the gpt-5 family rejects an explicit temperature with a 400.
+  temperature: null
+  max_output_tokens: 4096
+  timeout_seconds: 180.0
+  max_retries: 3
+
+subject:
+  name: gpt-5.4-nano
+  provider: openai
+  temperature: null
+  max_output_tokens: 1024
+  timeout_seconds: 120.0
+  max_retries: 3
+
+benchmark:
+  name: bfcl
+  version: "2026.3.23"
+  licence: Apache-2.0
+  data_dir: data/bfcl
+
+strategies:
+  - name: random
+  - name: novelty
+  - name: acquisition
+    weights:
+      coverage_gap: 0.5
+      uncertainty: 0.3
+      recent_discovery_yield: 0.2
+
+budget:
+  # Overridden per run by max_cost_per_strategy_run_usd above. Kept equal so a
+  # single run launched directly from this file behaves the same way.
+  max_total_cost_usd: 0.80
+  max_subject_trajectories: 400
+
+limits:
+  max_turns: 4
+  max_tool_calls: 12
+  timeout_seconds: 120.0
+
+target_accepted_families: 18
+max_generator_attempts: 45
+instances_per_family: 5
+runs_per_instance: 3
+
+live: true
+dry_run: false
+
+niches_file: configs/niches.yaml
+descriptors_file: configs/descriptors.frozen.yaml
+output_dir: outputs

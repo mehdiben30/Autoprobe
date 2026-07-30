@@ -85,6 +85,35 @@ error_types:
       Oracle 'tomorrow', model '2026-07-30'. Arguably the better behaviour of
       the two, scored as a failure because the oracle stored one literal string.
 
+  - name: argument_value_reformatted
+    attributed_to: measurement
+    summary: The same value written in a different notation.
+    note: >
+      'cm' against 'centimeters', '19:15' against '7:15 PM', '2027-04-08'
+      against 'April 8, 2027', '2026-10-03T08:00:00' against '2026-10-03 08:00'.
+      Semantically identical, textually unequal, and invisible to case- and
+      punctuation-stripping -- so before this label existed every one of these
+      was recorded as the subject getting the answer wrong.
+
+      It was the whole of the apparent gain from the Phase 15 difficulty rewrite:
+      asking for more arguments to ground produced more units and timestamps,
+      which is exactly where notation differs. Canonical comparison of times,
+      dates and numbers is deterministic; the unit table is a closed list and the
+      one heuristic here.
+
+  - name: argument_value_underspecified
+    attributed_to: measurement
+    summary: The oracle demands a component the prompt never supplied.
+    note: >
+      "three lunch deliveries on July 2" pins a month and a day and nothing
+      else. An oracle storing 2024-07-02 chose a year out of the air, and a
+      subject answering 2026-07-02 -- or echoing "May 20" as written -- did
+      everything the request allowed.
+
+      Narrow on purpose: it fires only when month and day agree AND the
+      expected year is absent from the prompt. A subject that changes the day,
+      or contradicts a year the prompt states, remains wrong.
+
   - name: free_text_argument
     attributed_to: measurement
     summary: An unconstrained prose argument compared against one stored phrasing.

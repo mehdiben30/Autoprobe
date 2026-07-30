@@ -66,6 +66,182 @@ def _loose(value: Any) -> str:
     return re.sub(r"[^a-z0-9]", "", str(value).lower())
 
 
+#: Unit names against their symbols. A closed list, not inference: "cm" and
+#: "centimeters" are the same argument written two ways, and no amount of string
+#: normalisation discovers that. Extended when a run shows a pair, never in
+#: anticipation -- an over-broad table would start excusing real mistakes.
+_UNIT_SYNONYMS = {
+    "cm": "centimeter",
+    "centimeters": "centimeter",
+    "centimetres": "centimeter",
+    "m": "meter",
+    "meters": "meter",
+    "metres": "meter",
+    "km": "kilometer",
+    "kilometers": "kilometer",
+    "kg": "kilogram",
+    "kilograms": "kilogram",
+    "g": "gram",
+    "grams": "gram",
+    "l": "liter",
+    "liters": "liter",
+    "litres": "liter",
+    "ml": "milliliter",
+    "milliliters": "milliliter",
+    "c": "celsius",
+    "celsius": "celsius",
+    "f": "fahrenheit",
+    "fahrenheit": "fahrenheit",
+    "in": "inch",
+    "inch": "inch",
+    "inches": "inch",
+    "ft": "foot",
+    "foot": "foot",
+    "feet": "foot",
+    "yd": "yard",
+    "yard": "yard",
+    "yards": "yard",
+    "mi": "mile",
+    "mile": "mile",
+    "miles": "mile",
+    "oz": "ounce",
+    "ounce": "ounce",
+    "ounces": "ounce",
+    "usd": "usd",
+    "dollars": "usd",
+    "eur": "eur",
+    "euros": "eur",
+    "chf": "chf",
+    "francs": "chf",
+    "swissfrancs": "chf",
+    "gbp": "gbp",
+    "pounds": "gbp",
+}
+
+_TIME = re.compile(r"^\s*(\d{1,2})[:.](\d{2})\s*(am|pm)?\s*(?:local(?:\s*time)?)?\s*$", re.I)
+_HOUR_ONLY = re.compile(r"^\s*(\d{1,2})\s*(am|pm)\s*$", re.I)
+_ISO_DATE = re.compile(r"^\s*(\d{4})-(\d{2})-(\d{2})")
+_MONTHS = {
+    "january": 1,
+    "february": 2,
+    "march": 3,
+    "april": 4,
+    "may": 5,
+    "june": 6,
+    "july": 7,
+    "august": 8,
+    "september": 9,
+    "october": 10,
+    "november": 11,
+    "december": 12,
+}
+
+
+def _as_minutes(value: str) -> int | None:
+    """A clock time in minutes past midnight, however it was written."""
+    match = _TIME.match(value) or _HOUR_ONLY.match(value)
+    if not match:
+        return None
+    groups = match.groups()
+    hour = int(groups[0])
+    minute = int(groups[1]) if len(groups) > 2 and groups[1] and groups[1].isdigit() else 0
+    meridiem = (groups[-1] or "").lower() if match.re is _TIME else (groups[1] or "").lower()
+    if meridiem == "pm" and hour != 12:
+        hour += 12
+    if meridiem == "am" and hour == 12:
+        hour = 0
+    return hour * 60 + minute if 0 <= hour < 24 and 0 <= minute < 60 else None
+
+
+def _as_date(value: str) -> tuple[int, int, int] | None:
+    """A calendar date as (y, m, d), from ISO or from "April 8, 2027"."""
+    iso = _ISO_DATE.match(value)
+    if iso:
+        return int(iso.group(1)), int(iso.group(2)), int(iso.group(3))
+    words = re.match(r"^\s*([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})\s*$", value)
+    if words and words.group(1).lower() in _MONTHS:
+        return int(words.group(3)), _MONTHS[words.group(1).lower()], int(words.group(2))
+    return None
+
+
+_MONTH_DAY = re.compile(
+    r"^\s*(?:([A-Za-z]+)\s+(\d{1,2})|(\d{1,2})[/-](\d{1,2}))\s*,?\s*$"
+)
+
+
+def _month_day(value: str) -> tuple[int, int] | None:
+    """(month, day) from a date written without a year."""
+    full = _as_date(value)
+    if full:
+        return full[1], full[2]
+    match = _MONTH_DAY.match(value)
+    if not match:
+        return None
+    if match.group(1):
+        month = _MONTHS.get(match.group(1).lower())
+        return (month, int(match.group(2))) if month else None
+    return int(match.group(3)), int(match.group(4))
+
+
+def _oracle_invented_the_year(expected: Any, actual: Any, prompt: str) -> bool:
+    """Whether the oracle demands a year the prompt never supplied.
+
+    "three lunch deliveries on July 2" pins a month and a day and nothing else.
+    An oracle storing 2024-07-02 has chosen a year out of the air, and a subject
+    answering 2026-07-02 -- or echoing "May 20" as written -- has done everything
+    the request allowed. Scoring that as incapacity measures the oracle.
+
+    Deliberately narrow: it fires only when the month and day agree, and only
+    when the expected year is absent from the prompt. A subject that changes the
+    day, or contradicts a year the prompt states, is still wrong.
+    """
+    if not isinstance(expected, str) or not isinstance(actual, str):
+        return False
+    left, right = _month_day(expected.strip()), _month_day(actual.strip())
+    if left is None or right is None or left != right:
+        return False
+    year = _as_date(expected.strip())
+    if year is None:
+        return False
+    return str(year[0]) not in prompt
+
+
+def _same_after_canonicalising(expected: Any, actual: Any) -> str | None:
+    """Whether two differently-written values denote the same thing.
+
+    Returns the kind of rewriting, or None if they genuinely differ. Exists
+    because the Phase 15 runs produced a whole failure class -- 'cm' against
+    'centimeters', '19:15' against '7:15 PM', '2027-04-08' against 'April 8,
+    2027' -- that string normalisation cannot recognise and that had therefore
+    been recorded as the subject getting the answer wrong.
+    """
+    if not isinstance(expected, str) or not isinstance(actual, str):
+        return None
+    left, right = expected.strip(), actual.strip()
+    if not left or not right:
+        return None
+
+    unit_l = _UNIT_SYNONYMS.get(_loose(left))
+    unit_r = _UNIT_SYNONYMS.get(_loose(right))
+    if unit_l and unit_r and unit_l == unit_r:
+        return "unit"
+
+    minutes_l, minutes_r = _as_minutes(left), _as_minutes(right)
+    if minutes_l is not None and minutes_l == minutes_r:
+        return "time"
+
+    date_l, date_r = _as_date(left), _as_date(right)
+    if date_l is not None and date_l == date_r:
+        return "date"
+
+    try:
+        if float(left) == float(right):
+            return "number"
+    except ValueError:
+        pass
+    return None
+
+
 def _parameter_schema(instance: TaskInstance, tool_name: str, argument: str) -> dict[str, Any]:
     """The declared schema of one argument, or {} if the tool does not declare it."""
     for schema in instance.tool_schemas:
@@ -290,6 +466,27 @@ def _diagnose_arguments(
                     error_type="argument_value_equivalent",
                     attributed_to=MEASUREMENT,
                     detail=f"{want['name']}.{key} differs only in case or punctuation",
+                )
+            if _oracle_invented_the_year(wanted, actual, instance.user_prompt):
+                return Diagnosis(
+                    **shared,
+                    error_type="argument_value_underspecified",
+                    attributed_to=MEASUREMENT,
+                    detail=(
+                        f"{want['name']}.{key}: the prompt gives no year, so the "
+                        f"oracle's is arbitrary and the subject's is not wrong"
+                    ),
+                )
+            rewriting = _same_after_canonicalising(wanted, actual)
+            if rewriting is not None:
+                return Diagnosis(
+                    **shared,
+                    error_type="argument_value_reformatted",
+                    attributed_to=MEASUREMENT,
+                    detail=(
+                        f"{want['name']}.{key} is the same {rewriting} written differently; "
+                        f"the scorer compares notation, not meaning"
+                    ),
                 )
             if _is_relative(wanted) and not _is_relative(actual):
                 return Diagnosis(

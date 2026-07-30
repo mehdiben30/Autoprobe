@@ -11,7 +11,7 @@ visible instead of silent.
 """
 
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -21,6 +21,61 @@ from autoprobe.schemas.task import TaskFamily
 from autoprobe.schemas.trajectory import RunRecord
 from autoprobe.storage.jsonl import read_json, read_jsonl, write_json_atomic, write_text_atomic
 from autoprobe.storage.repository import ExperimentRepository
+
+
+def _exploration(repository: ExperimentRepository) -> dict[str, Any]:
+    """What the strategy aimed at, and what came of it.
+
+    Read from outcomes.jsonl, which is the only ledger that records a turn that
+    produced nothing. Without it a strategy that spent ten turns failing to fill
+    one niche is indistinguishable from one that never tried, because neither
+    leaves a family behind.
+    """
+    from autoprobe.experiment.iteration import IterationOutcome
+
+    outcomes = repository.load_outcomes(IterationOutcome)
+    if not outcomes:
+        return {"turns": 0, "aimed_at": {}, "hit": {}, "curve": [], "cost_per_family": None}
+
+    aimed: Counter[str] = Counter(outcome.target_niche for outcome in outcomes)
+    hit: Counter[str] = Counter(o.target_niche for o in outcomes if o.accepted)
+
+    curve: list[int] = []
+    running = 0
+    for outcome in outcomes:
+        running += 1 if outcome.accepted else 0
+        curve.append(running)
+
+    spent = sum(outcome.cost_usd for outcome in outcomes)
+    return {
+        "turns": len(outcomes),
+        "aimed_at": dict(aimed.most_common()),
+        "hit": {niche: hit.get(niche, 0) for niche in aimed},
+        # Turns spent on a niche that never yielded a family. The clearest
+        # separator between the strategies in the Phase 15 run.
+        "wasted_turns": {
+            niche: count for niche, count in aimed.items() if not hit.get(niche)
+        },
+        "curve": curve,
+        "cost_per_family": (spent / running) if running else None,
+    }
+
+
+def _failures(repository: ExperimentRepository) -> dict[str, Any]:
+    """Every failing run, classified and attributed.
+
+    The distinction this exists to preserve: a failure our own scoring produced
+    is not a capability failure, and counting the two together turns strictness
+    into findings.
+    """
+    from autoprobe.analysis.errors import profile_runs
+
+    instances = {
+        instance.instance_id: instance
+        for family in repository.load_families()
+        for instance in family.instances
+    }
+    return profile_runs(repository.load_runs(), instances).to_dict()
 
 
 def collect(repository: ExperimentRepository, niches: NicheCatalog) -> dict[str, Any]:
@@ -74,6 +129,8 @@ def collect(repository: ExperimentRepository, niches: NicheCatalog) -> dict[str,
             }
             for niche_id, summaries in sorted(per_niche.items())
         },
+        "exploration": _exploration(repository),
+        "failures": _failures(repository),
         "families": {
             family_id: {
                 "niche_targeted": family.structural_constraints.get("target_niche"),
@@ -160,6 +217,9 @@ def render_markdown(summary: dict[str, Any]) -> str:
             f"{data['instances']} | {_percent(rate)} |"
         )
 
+    lines += _exploration_section(summary)
+    lines += _failure_section(summary)
+
     failures = sorted(
         {f for data in summary["niches"].values() for f in data["reproducible_failures"]}
     )
@@ -168,6 +228,11 @@ def render_markdown(summary: dict[str, Any]) -> str:
         "## Reproducible failures",
         "",
         ("\n".join(f"- `{family_id}`" for family_id in failures) if failures else "None."),
+        "",
+        "A family here failed most of its runs. Read it against the attribution "
+        "above before calling it a vulnerability: a family can fail every run "
+        "because the subject cannot do the task, or because the oracle cannot be "
+        "satisfied by any wording, and only the first is a finding.",
         "",
         "## Limits",
         "",
@@ -186,10 +251,110 @@ def render_markdown(summary: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _exploration_section(summary: dict[str, Any]) -> list[str]:
+    """Where the strategy aimed, including where it aimed and got nothing."""
+    exploration = summary.get("exploration") or {}
+    if not exploration.get("turns"):
+        return []
+
+    aimed = exploration["aimed_at"]
+    hit = exploration["hit"]
+    lines = [
+        "",
+        "## Exploration",
+        "",
+        f"- turns: {exploration['turns']}",
+        f"- cost per accepted family: {_dollars(exploration.get('cost_per_family'))}",
+        "",
+        "![families accepted per turn](figures/discovery_curve.svg)",
+        "",
+        "| targeted niche | turns aimed | families accepted |",
+        "| --- | --- | --- |",
+    ]
+    for niche, count in aimed.items():
+        lines.append(f"| `{niche}` | {count} | {hit.get(niche, 0)} |")
+
+    wasted = exploration.get("wasted_turns") or {}
+    if wasted:
+        spent = sum(wasted.values())
+        lines += [
+            "",
+            f"**{spent} of {exploration['turns']} turns produced nothing.** A niche "
+            "aimed at repeatedly and never filled is not a strategy exploring; it is "
+            "a strategy with no way to notice, or a niche the generator cannot reach:",
+            "",
+        ]
+        lines += [f"- `{niche}`: {_turns(count)}, 0 families" for niche, count in wasted.items()]
+    return lines
+
+
+def _failure_section(summary: dict[str, Any]) -> list[str]:
+    """Who each failure belongs to, before any of them is called a finding."""
+    failures = summary.get("failures") or {}
+    total = failures.get("failures", 0)
+    if not total:
+        return ["", "## Failure attribution", "", "No failing runs."]
+
+    subject = failures["subject_failures"]
+    lines = [
+        "",
+        "## Failure attribution",
+        "",
+        "![failure attribution](figures/attribution.svg)",
+        "",
+        f"- failing runs: **{total}**",
+        f"- attributable to the subject: **{subject}**",
+        f"- attributable to our measurement: {failures.get('measurement_artefact_rate', 0):.0%}",
+        f"- not decidable from the record: {failures.get('ambiguous_failures', 0)}",
+        "",
+        "Only the subject row says anything about capability. A run our scorer "
+        "failed for its own reasons is not a weakness in the model, and adding the "
+        "two together turns strictness into findings.",
+        "",
+        "| error type | runs |",
+        "| --- | --- |",
+    ]
+    for name, count in failures.get("by_type", {}).items():
+        lines.append(f"| `{name}` | {count} |")
+
+    examples = failures.get("examples") or []
+    if examples:
+        lines += ["", "One example of each:", ""]
+        for example in examples:
+            lines.append(
+                f"- `{example['error_type']}` ({example['attributed_to']}): "
+                f"{example['detail']}"
+            )
+    return lines
+
+
+def build_figures(summary: dict[str, Any]) -> dict[str, str]:
+    """The figures this summary supports. Named for the files they become."""
+    from autoprobe.analysis.figures import attribution_bar, discovery_curve, niche_occupancy
+
+    strategy = summary.get("strategy") or "strategy"
+    curve = (summary.get("exploration") or {}).get("curve") or []
+    niches = summary.get("niches") or {}
+    families = {niche: data["families"] for niche, data in niches.items()}
+    for empty in summary.get("empty_niches") or []:
+        families.setdefault(empty, 0)
+
+    return {
+        "discovery_curve": discovery_curve({strategy: curve}),
+        "attribution": attribution_bar((summary.get("failures") or {}).get("by_attribution", {})),
+        "niche_occupancy": niche_occupancy(
+            families,
+            {niche: data["niche_pass_rate"] for niche, data in niches.items()},
+        ),
+    }
+
+
 def write_report(
     repository: ExperimentRepository, niches: NicheCatalog, output_dir: str | Path
 ) -> dict[str, Path]:
-    """Write report.md and summary.json for one experiment."""
+    """Write report.md, summary.json and the figures for one experiment."""
+    from autoprobe.analysis.figures import write_figures
+
     summary = collect(repository, niches)
     target = Path(output_dir) / repository.experiment_id
     target.mkdir(parents=True, exist_ok=True)
@@ -198,8 +363,16 @@ def write_report(
     json_path = target / "summary.json"
     write_text_atomic(markdown_path, render_markdown(summary))
     write_json_atomic(json_path, summary)
-    (target / "figures").mkdir(exist_ok=True)
-    return {"markdown": markdown_path, "summary": json_path}
+    written = write_figures(target / "figures", build_figures(summary))
+    return {"markdown": markdown_path, "summary": json_path, **written}
+
+
+def _dollars(value: float | None) -> str:
+    return "n/a" if value is None else f"${value:.4f}"
+
+
+def _turns(count: int) -> str:
+    return f"{count} turn" if count == 1 else f"{count} turns"
 
 
 def compare(summaries: list[dict[str, Any]]) -> str:
@@ -207,23 +380,95 @@ def compare(summaries: list[dict[str, Any]]) -> str:
     lines = [
         "# Strategy comparison",
         "",
-        "| strategy | accepted | rejected | validity | coverage | trajectories | spend |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
+        "Equal budget: the strategies share the seed bank, the initial archive, "
+        "both models, the validator, the prompts and every limit. Only target and "
+        "parent selection differ.",
+        "",
+        "![families accepted per turn](figures/discovery_curve.svg)",
+        "",
+        "## What each strategy produced",
+        "",
+        "| strategy | turns | accepted | rejected | validity | coverage | $/family | spend |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for summary in summaries:
+        exploration = summary.get("exploration") or {}
         lines.append(
-            f"| `{summary['strategy']}` | {summary['families_accepted']} | "
-            f"{summary['families_rejected']} | {_percent(validity_rate(summary))} | "
-            f"{summary['coverage']:.2f} | {summary['runs_total']} | "
+            f"| `{summary['strategy']}` | {exploration.get('turns', 0)} | "
+            f"{summary['families_accepted']} | {summary['families_rejected']} | "
+            f"{_percent(validity_rate(summary))} | {summary['coverage']:.2f} | "
+            f"{_dollars(exploration.get('cost_per_family'))} | "
             f"${summary['spend_usd']:.4f} |"
         )
+
     lines += [
         "",
-        "Equal-budget comparison: the strategies share the seed bank, the initial "
-        "archive, both models, the validator, the prompts and every limit. Only "
-        "target and parent selection differ.",
+        "Coverage, not the family count, is what these strategies are being asked "
+        "for. Counting families rewards refilling a cell that is already full, "
+        "which is the opposite of open-ended discovery -- and a strategy aiming at "
+        "empty cells is attempting the part that is hard by construction.",
+        "",
+        "## What each strategy wasted",
+        "",
+        "| strategy | turns | turns that produced nothing | worst niche |",
+        "| --- | --- | --- | --- |",
+    ]
+    for summary in summaries:
+        exploration = summary.get("exploration") or {}
+        wasted = exploration.get("wasted_turns") or {}
+        spent = sum(wasted.values())
+        worst = max(wasted.items(), key=lambda item: item[1], default=None)
+        worst_text = f"`{worst[0]}` ({_turns(worst[1])})" if worst else "-"
+        lines.append(
+            f"| `{summary['strategy']}` | {exploration.get('turns', 0)} | {spent} | {worst_text} |"
+        )
+
+    lines += [
+        "",
+        "## Failure attribution",
+        "",
+        "| strategy | failing runs | subject | measurement | ambiguous |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for summary in summaries:
+        failures = summary.get("failures") or {}
+        attribution = failures.get("by_attribution", {})
+        lines.append(
+            f"| `{summary['strategy']}` | {failures.get('failures', 0)} | "
+            f"{attribution.get('subject', 0)} | {attribution.get('measurement', 0)} | "
+            f"{attribution.get('ambiguous', 0)} |"
+        )
+
+    lines += [
+        "",
+        "Only the subject column counts as a discovered weakness. A high "
+        "measurement column means the tasks were unscorable rather than hard, and "
+        "any conclusion drawn from the raw pass rate is measuring the oracle.",
+        "",
+        "## Limits",
+        "",
+        "- One run per strategy. Nothing here has an error bar, and the "
+        "generator is sampled at temperature, so a rerun will not reproduce "
+        "these families.",
+        "- No leaderboard score is produced. The benchmark subset is partial and "
+        "the generated tasks are derived, so nothing is comparable to a "
+        "published benchmark result.",
     ]
     return "\n".join(lines) + "\n"
+
+
+def comparison_figures(summaries: list[dict[str, Any]]) -> dict[str, str]:
+    """The figures a comparison supports: every strategy's curve on one pair of axes."""
+    from autoprobe.analysis.figures import discovery_curve
+
+    series = {
+        summary["strategy"]: (summary.get("exploration") or {}).get("curve") or []
+        for summary in summaries
+        if summary.get("strategy")
+    }
+    targets = [summary.get("target_accepted_families") for summary in summaries]
+    target = next((value for value in targets if value), None)
+    return {"discovery_curve": discovery_curve(series, target=target)}
 
 
 def _percent(value: float | None) -> str:
@@ -237,8 +482,10 @@ def load_summary(path: str | Path) -> dict[str, Any]:
 __all__ = [
     "RunRecord",
     "TaskFamily",
+    "build_figures",
     "collect",
     "compare",
+    "comparison_figures",
     "load_summary",
     "read_json",
     "read_jsonl",

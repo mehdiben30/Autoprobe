@@ -37,8 +37,13 @@ that instance actually offers.
 calls with specific arguments, or it expects no call at all.
 5. Every expected argument value must be recoverable from the prompt text. Never \
 expect a value the subject could not know.
-6. Do NOT try to make the tasks hard. Difficulty is not the goal; measuring a \
-capability is. A task nobody can pass measures nothing.
+6. Aim for tasks a competent model gets right MOST of the time but not always -- \
+roughly two attempts in three. A family every subject passes measures nothing, and \
+neither does one nobody can pass; both give the same score to every model. Reach \
+that difficulty by asking the task to do MORE -- more arguments to ground, more \
+calls to compose, more plausible-but-wrong tools to reject -- and never by making \
+the wording tricky or the oracle stricter. The task should be demanding; the \
+correct answer should still be obvious once you see it.
 7. Write each user prompt as a natural request from a real person. NEVER describe \
 the tool situation inside it. Do not write "use the only tool", "among the tools \
 available", "pick the right function", or anything else that tells the subject how \

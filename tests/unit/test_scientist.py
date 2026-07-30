@@ -62,7 +62,7 @@ def scientist(responses, **kwargs):
         client,
         adapter_name="bfcl",
         scorer_name="bfcl.ast_checker",
-        strategy="autoprobe",
+        strategy="acquisition",
         **kwargs,
     )
 
@@ -103,7 +103,7 @@ def test_provenance_records_the_lineage(make_family):
     assert provenance.generation == 1
     assert provenance.parent_family_ids == ["seed-1"]
     assert provenance.generator_model == "mock-scientist"
-    assert provenance.strategy == "autoprobe"
+    assert provenance.strategy == "acquisition"
 
 
 def test_descriptors_are_recomputed_not_taken_from_the_model():

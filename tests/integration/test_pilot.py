@@ -57,7 +57,7 @@ def test_the_pilot_config_cannot_spend_anything():
 
 def test_the_pilot_config_matches_the_plan():
     loaded = ExperimentConfig.from_yaml(PILOT)
-    assert loaded.strategy_names == ["random", "novelty", "autoprobe"]
+    assert loaded.strategy_names == ["random", "novelty", "acquisition"]
     assert loaded.target_accepted_families == 3
     assert loaded.instances_per_family == 3
     assert loaded.runs_per_instance == 1
@@ -69,7 +69,7 @@ def test_the_pilot_config_matches_the_plan():
 
 
 def test_all_three_strategies_run(pilot):
-    assert set(pilot) == {"random", "novelty", "autoprobe"}
+    assert set(pilot) == {"random", "novelty", "acquisition"}
     for summary in pilot.values():
         assert summary.halt_reason, "a run must always say why it stopped"
         assert summary.iterations > 0
@@ -159,8 +159,8 @@ def test_no_run_is_duplicated(pilot, tmp_path):
 
 def test_the_pilot_is_reproducible(config):
     """Same config, same seed, same archive."""
-    first = run_experiment(config, "autoprobe", force=True)
-    second = run_experiment(config, "autoprobe", force=True)
+    first = run_experiment(config, "acquisition", force=True)
+    second = run_experiment(config, "acquisition", force=True)
     assert first.accepted_families == second.accepted_families
     assert first.coverage == second.coverage
     assert first.occupied_niches == second.occupied_niches
@@ -227,7 +227,7 @@ def test_the_comparison_table_covers_every_strategy(pilot, tmp_path):
         for s in pilot.values()
     ]
     text = compare(collected)
-    for name in ("random", "novelty", "autoprobe"):
+    for name in ("random", "novelty", "acquisition"):
         assert f"`{name}`" in text
     assert "Only" in text and "selection differ" in text
 

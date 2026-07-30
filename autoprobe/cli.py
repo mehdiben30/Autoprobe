@@ -632,6 +632,137 @@ def run(
         typer.echo(f"  {summary.strategy:10} -> {summary.experiment_id}")
 
 
+@app.command("run-group")
+def run_group(
+    config: str = typer.Option(..., "--config", help="Replicated experiment YAML."),
+    repetitions: int | None = typer.Option(
+        None, "--repetitions", help="Override the configured repetition count."
+    ),
+    live: bool = typer.Option(False, "--live", help="Issue real, paid API calls."),
+    max_total_budget_usd: float | None = typer.Option(
+        None, "--max-total-budget-usd", help="Hard group ceiling in USD. Required with --live."
+    ),
+    max_runs: int | None = typer.Option(
+        None, "--max-runs", help="Stop after this many NEW runs. Use 3 for a smoke replicate."
+    ),
+    parallel: int = typer.Option(
+        1, "--parallel", min=1, help="Run this many at once. Runs are independent; 3-5 is sane."
+    ),
+    aggregate_only: bool = typer.Option(
+        False, "--aggregate-only", help="Skip execution; aggregate what is already on disk."
+    ),
+) -> None:
+    """Run every (replicate, strategy) pair, then aggregate across replicates."""
+
+    from autoprobe.analysis.aggregate import collect_run, write_aggregate
+    from autoprobe.analysis.replication_figures import write_replication_figures
+    from autoprobe.experiment.replication import GroupBudgetExceeded, GroupRunner, load_group
+    from autoprobe.schemas.archive import NicheCatalog
+
+    _require_budget_for_live(live, max_total_budget_usd)
+
+    replication, experiment = load_group(config)
+    if repetitions is not None:
+        replication = replication.model_copy(
+            update={"repetitions": repetitions, "seeds": replication.seeds[:repetitions]}
+        )
+        replication = type(replication).model_validate(replication.model_dump())
+    if max_total_budget_usd is not None:
+        replication = replication.model_copy(update={"max_total_cost_usd": max_total_budget_usd})
+        replication = type(replication).model_validate(replication.model_dump())
+    if not live:
+        # Offline by default, exactly as `run` is: a config saying live: true is
+        # not enough to send anything.
+        experiment = experiment.model_copy(update={"live": False, "dry_run": True})
+
+    runner = GroupRunner(replication, experiment)
+    niches = NicheCatalog.from_yaml(experiment.niches_file)
+    niche_count = len(niches.feasible_niche_ids)
+
+    typer.echo(f"group          {replication.name}")
+    arms = len(replication.canonical_strategies)
+    typer.echo(
+        f"schedule       {replication.repetitions} replicates x {arms} strategies "
+        f"= {replication.total_runs} runs"
+    )
+    typer.echo(f"seeds          {replication.seeds}")
+    typer.echo(f"per-run cap    ${replication.max_cost_per_strategy_run_usd:.2f}")
+    typer.echo(f"group cap      ${replication.max_total_cost_usd:.2f}")
+    typer.echo(f"live           {live}")
+    typer.echo(f"parallel       {parallel}")
+
+    if not aggregate_only:
+        import time
+
+        started_at = {}
+
+        def progress(stage: str, key, detail: str) -> None:
+            """Print as the group goes. Fifteen runs take hours, and a silent
+            terminal is indistinguishable from a hung one."""
+            stamp = time.strftime("%H:%M:%S")
+            if stage == "group":
+                typer.echo(f"\n[{stamp}] {detail}\n")
+                return
+            if stage == "failed":
+                typer.secho(f"[{stamp}] !! {key.slug:32} FAILED  {detail}", fg=typer.colors.RED)
+                return
+            if stage == "start":
+                started_at[key.slug] = time.monotonic()
+                typer.secho(f"[{stamp}] -> {key.slug:32} started   ({detail})",
+                            fg=typer.colors.CYAN)
+                return
+            elapsed = time.monotonic() - started_at.get(key.slug, time.monotonic())
+            took = f"{int(elapsed // 60)}m{int(elapsed % 60):02d}s"
+            typer.secho(
+                f"[{stamp}] OK {key.slug:32} {took:>7}  {detail}",
+                fg=typer.colors.GREEN,
+            )
+
+        try:
+            outcomes = runner.run(
+                live=live, max_runs=max_runs, on_event=progress, parallel=parallel
+            )
+        except GroupBudgetExceeded as error:
+            typer.secho(f"autoprobe run-group: {error}", fg=typer.colors.RED, err=True)
+            raise typer.Exit(code=EXIT_USAGE) from error
+        failed = [o for o in outcomes if o.status == "failed"]
+        if failed:
+            typer.secho(
+                f"\n{len(failed)} run(s) failed and were left resumable:",
+                fg=typer.colors.RED,
+            )
+            for outcome in failed:
+                typer.echo(f"  {outcome.key.slug:34} {outcome.detail[:90]}")
+            typer.echo("  Re-run the same command to continue them from their checkpoints.")
+        done = [o for o in outcomes if o.status == "completed"]
+        typer.echo(f"\nran {len(done)} new run(s), spend ${sum(o.spend_usd for o in done):.4f}")
+        for outcome in done:
+            typer.echo(f"  {outcome.key.slug:34} ${outcome.spend_usd:.4f}")
+
+    complete = [key for key in runner.all_keys() if runner.is_complete(key)]
+    typer.echo(f"\ncomplete: {len(complete)}/{replication.total_runs}")
+    if not complete:
+        return
+
+    problems = runner.verify()
+    for problem in problems:
+        typer.secho(f"  WARNING: {problem}", fg=typer.colors.YELLOW)
+
+    metrics = [collect_run(runner.directory_for(key), niche_count) for key in complete]
+    written = write_aggregate(metrics, runner.aggregate_dir)
+    figures = write_replication_figures(metrics, runner.aggregate_dir / "figures")
+    typer.echo(f"aggregate -> {written['csv']}")
+    typer.echo(f"             {written['json']}")
+    typer.echo(f"figures   -> {len(figures)} SVG in {runner.aggregate_dir / 'figures'}")
+
+    if len(complete) < replication.total_runs:
+        typer.secho(
+            f"\n{replication.total_runs - len(complete)} run(s) still pending; the aggregate "
+            f"above is partial and its spread is not yet the experiment's.",
+            fg=typer.colors.YELLOW,
+        )
+
+
 @app.command("cluster")
 def cluster(
     experiment_id: str | None = typer.Option(None, "--experiment-id", help="Single experiment."),
@@ -661,7 +792,7 @@ def report(
     from autoprobe.analysis.report import collect, compare, write_report
     from autoprobe.schemas.archive import NicheCatalog
     from autoprobe.storage.jsonl import write_text_atomic
-    from autoprobe.storage.repository import EXPERIMENTS_DIRNAME
+    from autoprobe.storage.repository import EXPERIMENTS_DIRNAME, REPLACED_MARKER
 
     if not experiment_id and not experiment_group:
         typer.secho(
@@ -676,10 +807,13 @@ def report(
     if experiment_id:
         wanted = [experiment_id]
     else:
+        # A directory `--force` set aside is a real experiment that has been
+        # superseded. Including it would compare a run against the run that
+        # replaced it and report both as members of the group.
         wanted = sorted(
             path.name
             for path in root.glob(f"{experiment_group}-*")
-            if (path / "manifest.json").exists()
+            if (path / "manifest.json").exists() and REPLACED_MARKER not in path.name
         )
 
     if not wanted:
@@ -699,8 +833,15 @@ def report(
         typer.echo(f"{identifier} -> {written['markdown']}")
 
     if len(summaries) > 1 and experiment_group:
-        comparison = Path("outputs/reports") / f"{experiment_group}-comparison.md"
+        from autoprobe.analysis.figures import write_figures
+        from autoprobe.analysis.report import comparison_figures
+
+        directory = Path("outputs/reports") / f"{experiment_group}-comparison"
+        directory.mkdir(parents=True, exist_ok=True)
+        comparison = directory / "comparison.md"
         write_text_atomic(comparison, compare(summaries))
+        # Beside the markdown, so the relative links in it resolve.
+        write_figures(directory / "figures", comparison_figures(summaries))
         typer.echo(f"comparison -> {comparison}")
 
 

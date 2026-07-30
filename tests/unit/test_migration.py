@@ -420,7 +420,7 @@ def test_every_strategy_starts_from_the_same_archive_hash(tmp_path, make_family)
     write_json_atomic(source, archive.serialize())
     original = archive_hash(archive.serialize())
 
-    hashes = fork_initial_archive(source, ["random", "novelty", "autoprobe"], tmp_path / "runs")
+    hashes = fork_initial_archive(source, ["random", "novelty", "acquisition"], tmp_path / "runs")
     assert set(hashes.values()) == {original}
     assert len(hashes) == 3
 

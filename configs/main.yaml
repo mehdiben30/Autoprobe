@@ -31,8 +31,8 @@
 # rebuilt), both models, temperatures, the validator, the prompts, the scorer, and
 # every limit below. Only target and parent selection differ.
 
-experiment_group: main
-description: BFCL main experiment. Random vs Novelty vs AutoProbe at equal budget.
+experiment_group: main-difficulty
+description: BFCL main experiment. Three selection rules at equal budget, seed-calibrated task difficulty.
 seed: 15
 
 scientist:
@@ -44,8 +44,19 @@ scientist:
   timeout_seconds: 180.0
   max_retries: 3
 
+# The subject is deliberately weaker than the scientist, for two reasons.
+#
+# HEADROOM. gpt-5.4-mini passed 99.2% of the trajectories in the first main run.
+# A search that measures correctly cannot manufacture failures that are not
+# there, so on a saturated capability every strategy scores alike and the
+# comparison has nothing to separate. Discovery needs a subject that can fail.
+#
+# INDEPENDENCE. With one model writing the tasks and the same model answering
+# them, a blind spot in the generator and a blind spot in the subject are the
+# same blind spot, and the search cannot reach what neither can see. Different
+# models make the two failure sets independent.
 subject:
-  name: gpt-5.4-mini
+  name: gpt-5.4-nano
   provider: openai
   temperature: null
   max_output_tokens: 1024
@@ -61,7 +72,7 @@ benchmark:
 strategies:
   - name: random
   - name: novelty
-  - name: autoprobe
+  - name: acquisition
     weights:
       coverage_gap: 0.5
       uncertainty: 0.3

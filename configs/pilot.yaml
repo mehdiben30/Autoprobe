@@ -31,7 +31,7 @@ benchmark:
 strategies:
   - name: random
   - name: novelty
-  - name: autoprobe
+  - name: acquisition
     weights:
       coverage_gap: 0.5
       uncertainty: 0.3

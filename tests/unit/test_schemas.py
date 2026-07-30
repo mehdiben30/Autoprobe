@@ -179,7 +179,7 @@ def test_generated_provenance_keeps_its_lineage():
         parent_family_ids=["fam-seed"],
         generation=1,
         generator_model="mock-scientist",
-        strategy="autoprobe",
+        strategy="acquisition",
     )
     assert provenance.parent_family_ids == ["fam-seed"]
     assert provenance.source_task_ids == ["simple_3"]
@@ -502,7 +502,7 @@ def test_duplicate_strategies_are_rejected():
 
 
 def test_autoprobe_weights_default_to_the_documented_split():
-    strategy = StrategyConfig(name="autoprobe")
+    strategy = StrategyConfig(name="acquisition")
     assert strategy.weights == {
         "coverage_gap": 0.5,
         "uncertainty": 0.3,
@@ -512,7 +512,7 @@ def test_autoprobe_weights_default_to_the_documented_split():
 
 def test_autoprobe_weights_are_configurable():
     strategy = StrategyConfig(
-        name="autoprobe",
+        name="acquisition",
         weights={"coverage_gap": 0.8, "uncertainty": 0.1, "recent_discovery_yield": 0.1},
     )
     assert strategy.weights["coverage_gap"] == 0.8
@@ -520,7 +520,7 @@ def test_autoprobe_weights_are_configurable():
 
 def test_autoprobe_rejects_a_partial_weight_set():
     with pytest.raises(ValidationError, match="weights missing"):
-        StrategyConfig(name="autoprobe", weights={"coverage_gap": 1.0})
+        StrategyConfig(name="acquisition", weights={"coverage_gap": 1.0})
 
 
 def test_per_strategy_budget_cannot_exceed_the_total():
@@ -555,7 +555,7 @@ def test_every_config_loads_from_yaml(tmp_path):
     assert config.experiment_group == "pilot"
     assert config.get_strategy("random").name == "random"
     with pytest.raises(KeyError, match="not configured"):
-        config.get_strategy("autoprobe")
+        config.get_strategy("acquisition")
 
 
 def test_yaml_can_select_a_nested_key(tmp_path):

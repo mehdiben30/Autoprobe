@@ -47,6 +47,12 @@ T = TypeVar("T", bound=BaseModel)
 
 EXPERIMENTS_DIRNAME = "experiments"
 
+#: Marks a directory `--force` moved aside. Its contents are a real experiment
+#: and are kept deliberately, but it has been superseded: anything enumerating
+#: experiments to compare them must skip it, or a run is compared against the
+#: run that replaced it.
+REPLACED_MARKER = ".replaced-"
+
 #: Fields that describe an experiment without changing its results. Excluded from
 #: the identity hash so renaming a run or moving its output does not orphan it.
 IDENTITY_EXCLUDED_FIELDS = frozenset({"description", "output_dir"})
@@ -141,10 +147,21 @@ class ExperimentManifest(StrictModel):
 class ExperimentRepository:
     """Reads and writes one experiment directory. Never deletes anything."""
 
-    def __init__(self, experiment_id: str, root: str | Path = "outputs") -> None:
+    def __init__(
+        self,
+        experiment_id: str,
+        root: str | Path = "outputs",
+        *,
+        directory: str | Path | None = None,
+    ) -> None:
         self.experiment_id = experiment_id
         self.root = Path(root)
-        self.directory = self.root / EXPERIMENTS_DIRNAME / experiment_id
+        # A replicated group lays its runs out by meaning -- replicate_03/novelty --
+        # rather than by content hash, because a human comparing five replicates
+        # needs to find the third one without consulting a manifest. The hash
+        # still identifies the run inside its manifest; only the path differs.
+        default = self.root / EXPERIMENTS_DIRNAME / experiment_id
+        self.directory = Path(directory) if directory else default
 
     # -- paths ------------------------------------------------------------- #
 
@@ -204,6 +221,7 @@ class ExperimentRepository:
         *,
         strategy: str | None = None,
         root: str | Path | None = None,
+        directory: str | Path | None = None,
         resume: bool = False,
         force: bool = False,
     ) -> "ExperimentRepository":
@@ -213,7 +231,11 @@ class ExperimentRepository:
         (set it aside and start over) is given.
         """
         manifest = ExperimentManifest.build(config, strategy)
-        repository = cls(manifest.experiment_id, root if root is not None else config.output_dir)
+        repository = cls(
+            manifest.experiment_id,
+            root if root is not None else config.output_dir,
+            directory=directory,
+        )
 
         if repository.experiment_exists():
             if resume and force:
@@ -254,10 +276,12 @@ class ExperimentRepository:
     def _set_aside(self) -> None:
         """Move an existing directory out of the way. Forced, but never destructive."""
         stamp = _utcnow().strftime("%Y%m%dT%H%M%SZ")
-        target = self.directory.with_name(f"{self.directory.name}.replaced-{stamp}")
+        target = self.directory.with_name(f"{self.directory.name}{REPLACED_MARKER}{stamp}")
         counter = 1
         while target.exists():  # pragma: no cover - same-second collision
-            target = self.directory.with_name(f"{self.directory.name}.replaced-{stamp}-{counter}")
+            target = self.directory.with_name(
+                f"{self.directory.name}{REPLACED_MARKER}{stamp}-{counter}"
+            )
             counter += 1
         self.directory.rename(target)
 

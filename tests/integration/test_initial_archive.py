@@ -176,11 +176,11 @@ def test_the_full_migration_scenario(tmp_path, config, niches):
     # the same initial archive goes to all three strategies
     hashes = fork_initial_archive(
         tmp_path / "archives" / "initial_archive.json",
-        ["random", "novelty", "autoprobe"],
+        ["random", "novelty", "acquisition"],
         tmp_path / "runs",
     )
     assert len(set(hashes.values())) == 1
-    assert set(hashes) == {"random", "novelty", "autoprobe"}
+    assert set(hashes) == {"random", "novelty", "acquisition"}
 
 
 def test_an_unevaluated_family_is_refused_by_initialization(tmp_path, config, niches):

@@ -65,10 +65,10 @@ def uncertainty(archive: QDArchive, niche_id: str) -> float:
     return min(1.0, within + spread)
 
 
-class AutoProbeStrategy(ExplorationStrategy):
+class AcquisitionStrategy(ExplorationStrategy):
     """Selects the niche with the highest weighted score."""
 
-    name = "autoprobe"
+    name = "acquisition"
 
     def __init__(
         self,
@@ -133,23 +133,40 @@ class AutoProbeStrategy(ExplorationStrategy):
             return []
 
         ordered_niches = [target.niche_id, *archive.nearest_niches(target.niche_id, 3)]
-        entries = []
+
+        # Priority is exhausted group by group, and the sampling happens *within*
+        # a group. Flattening first and sampling across the whole list would throw
+        # the ordering away: a parent from an adjacent niche would be as likely as
+        # one from the target cell, and "prefer the target's own cell" would be a
+        # comment rather than a behaviour.
+        chosen_entries = []
         seen: set[str] = set()
         for niche_id in ordered_niches:
-            for entry in archive.families_in_niche(niche_id):
-                if entry.family_id in families and entry.family_id not in seen:
-                    seen.add(entry.family_id)
-                    entries.append(entry)
+            if len(chosen_entries) >= self.max_parents:
+                break
+            group = [
+                entry
+                for entry in archive.families_in_niche(niche_id)
+                if entry.family_id in families and entry.family_id not in seen
+            ]
+            if not group:
+                continue
+            wanted = min(self.max_parents - len(chosen_entries), len(group))
+            for entry in sample_entries(group, wanted, rng):
+                seen.add(entry.family_id)
+                chosen_entries.append(entry)
 
-        if not entries:
-            entries = [
+        if not chosen_entries:
+            # Cold start: the target's region is empty, so anything is better than
+            # showing the scientist nothing at all.
+            fallback = [
                 entry
                 for niche_id in archive.niches.feasible_niche_ids
                 for entry in archive.families_in_niche(niche_id)
                 if entry.family_id in families
             ]
-        if not entries:
-            return []
+            if not fallback:
+                return []
+            chosen_entries = sample_entries(fallback, min(self.max_parents, len(fallback)), rng)
 
-        chosen = sample_entries(entries, min(self.max_parents, len(entries)), rng)
-        return [families[entry.family_id] for entry in chosen]
+        return [families[entry.family_id] for entry in chosen_entries]

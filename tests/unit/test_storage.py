@@ -270,7 +270,7 @@ def test_adding_a_strategy_does_not_orphan_the_others(make_experiment_config):
     """The id of an already-run strategy must not depend on its siblings."""
     two = make_experiment_config()
     three = make_experiment_config(
-        strategies=[{"name": "random"}, {"name": "novelty"}, {"name": "autoprobe"}]
+        strategies=[{"name": "random"}, {"name": "novelty"}, {"name": "acquisition"}]
     )
     assert compute_experiment_id(two, strategy="random") == compute_experiment_id(
         three, strategy="random"
@@ -279,7 +279,7 @@ def test_adding_a_strategy_does_not_orphan_the_others(make_experiment_config):
 
 def test_selecting_an_unconfigured_strategy_is_refused(make_experiment_config):
     with pytest.raises(KeyError, match="not configured"):
-        compute_experiment_id(make_experiment_config(), strategy="autoprobe")
+        compute_experiment_id(make_experiment_config(), strategy="acquisition")
 
 
 def test_the_id_is_not_time_based(make_experiment_config):

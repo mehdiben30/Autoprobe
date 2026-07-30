@@ -1,11 +1,13 @@
 """Phase 11 tests: selection differs, everything else does not, nothing is mutated."""
 
+import random
+
 import pytest
 
 from autoprobe.archive import QDArchive
 from autoprobe.exploration import (
     STRATEGIES,
-    AutoProbeStrategy,
+    AcquisitionStrategy,
     ExplorationMemory,
     NoveltyStrategy,
     RandomStrategy,
@@ -14,6 +16,7 @@ from autoprobe.exploration import (
     seeded_rng,
     uncertainty,
 )
+from autoprobe.exploration.base import SelectionTarget
 from autoprobe.schemas import (
     FamilyEvaluationSummary,
     NicheCatalog,
@@ -192,7 +195,7 @@ def test_novelty_does_not_treat_its_niche_as_binding(populate):
 def test_novelty_carries_the_only_intended_prompt_difference():
     assert "interestingly NEW" in NoveltyStrategy.prompt_hint
     assert RandomStrategy.prompt_hint == ""
-    assert AutoProbeStrategy.prompt_hint == ""
+    assert AcquisitionStrategy.prompt_hint == ""
 
 
 def test_novelty_is_deterministic(populate):
@@ -210,7 +213,7 @@ def test_novelty_is_deterministic(populate):
 
 def test_autoprobe_chooses_an_empty_niche(populate):
     archive, _ = populate([("f1", "alpha", 1.0), ("f2", "beta", 1.0)])
-    target = AutoProbeStrategy().select_target(archive, seeded_rng(0, "autoprobe"))
+    target = AcquisitionStrategy().select_target(archive, seeded_rng(0, "acquisition"))
     assert target.niche_id == "gamma", "the only unoccupied feasible niche"
     assert "coverage_gap=1.00" in target.reason
 
@@ -218,9 +221,9 @@ def test_autoprobe_chooses_an_empty_niche(populate):
 def test_autoprobe_prefers_the_more_uncertain_of_two_filled_niches(populate):
     """A niche settled at 1.00 tells us less than one hovering at 0.5."""
     archive, _ = populate([("f1", "alpha", 1.0), ("f2", "beta", 0.5), ("f3", "gamma", 1.0)])
-    strategy = AutoProbeStrategy()
+    strategy = AcquisitionStrategy()
     assert uncertainty(archive, "beta") > uncertainty(archive, "alpha")
-    assert strategy.select_target(archive, seeded_rng(0, "autoprobe")).niche_id == "beta"
+    assert strategy.select_target(archive, seeded_rng(0, "acquisition")).niche_id == "beta"
 
 
 def test_coverage_gap_decays_as_a_niche_fills(populate):
@@ -244,7 +247,7 @@ def test_disagreeing_families_raise_uncertainty(populate):
 
 def test_recent_discovery_yield_falls_after_failures(populate):
     _archive, _ = populate([("f1", "alpha", 1.0), ("f2", "beta", 1.0), ("f3", "gamma", 1.0)])
-    strategy = AutoProbeStrategy()
+    strategy = AcquisitionStrategy()
     assert strategy.memory.discovery_yield("alpha") == 1.0, "untried is optimistic"
 
     for _ in range(4):
@@ -265,7 +268,7 @@ def test_the_memory_window_forgets(populate):
 
 def test_autoprobe_weights_are_configurable(populate):
     archive, _ = populate([("f1", "alpha", 0.5)])
-    coverage_only = AutoProbeStrategy(
+    coverage_only = AcquisitionStrategy(
         weights={"coverage_gap": 1.0, "uncertainty": 0.0, "recent_discovery_yield": 0.0}
     )
     assert coverage_only.score_niche(archive, "alpha") == pytest.approx(0.5)
@@ -274,24 +277,54 @@ def test_autoprobe_weights_are_configurable(populate):
 
 def test_autoprobe_refuses_an_incomplete_weight_set():
     with pytest.raises(ValueError, match="weights missing"):
-        AutoProbeStrategy(weights={"coverage_gap": 1.0})
+        AcquisitionStrategy(weights={"coverage_gap": 1.0})
 
 
 def test_autoprobe_refuses_all_zero_weights():
     with pytest.raises(ValueError, match="must not all be zero"):
-        AutoProbeStrategy(
+        AcquisitionStrategy(
             weights={"coverage_gap": 0.0, "uncertainty": 0.0, "recent_discovery_yield": 0.0}
         )
 
 
-def test_autoprobe_prefers_the_target_cell_for_parents(populate):
+def test_acquisition_prefers_the_target_cell_for_parents(populate):
+    """The preference must hold for every RNG state, not one lucky seed.
+
+    An earlier version collected candidates in priority order and then sampled
+    across the flattened list, so a parent from an adjacent niche was as likely as
+    one from the target cell. A single-seed assertion passed anyway, and only
+    stopped passing when the strategy was renamed and the RNG stream changed with
+    it -- so the assertion is over many seeds now, which is what "prefers" means.
+    """
     archive, families = populate([("f1", "alpha", 1.0), ("f2", "beta", 1.0)])
-    strategy = AutoProbeStrategy(max_parents=1)
-    target = type(strategy.select_target(archive, seeded_rng(0, "autoprobe")))(
-        niche_id="alpha", reason="forced"
-    )
-    parents = strategy.select_parents(archive, target, seeded_rng(0, "autoprobe"), families)
-    assert parents[0].family_id == "f1"
+    strategy = AcquisitionStrategy(max_parents=1)
+    target = SelectionTarget(niche_id="alpha", reason="forced")
+
+    for seed in range(25):
+        parents = strategy.select_parents(archive, target, random.Random(seed), families)
+        assert [p.family_id for p in parents] == ["f1"], f"seed {seed} left the target cell"
+
+
+def test_acquisition_falls_back_when_the_target_region_is_empty(populate):
+    """A cold start must still hand the scientist something to work from."""
+    archive, families = populate([("f2", "beta", 1.0)])
+    strategy = AcquisitionStrategy(max_parents=1)
+    target = SelectionTarget(niche_id="alpha", reason="forced")
+
+    parents = strategy.select_parents(archive, target, random.Random(0), families)
+    assert [p.family_id for p in parents] == ["f2"]
+
+
+def test_acquisition_fills_from_adjacent_niches_only_after_the_target_cell(populate):
+    """Two parents wanted, one available in the target cell: the second comes from nearby."""
+    archive, families = populate([("f1", "alpha", 1.0), ("f2", "beta", 1.0)])
+    strategy = AcquisitionStrategy(max_parents=2)
+    target = SelectionTarget(niche_id="alpha", reason="forced")
+
+    for seed in range(10):
+        parents = strategy.select_parents(archive, target, random.Random(seed), families)
+        assert parents[0].family_id == "f1", "the target cell comes first"
+        assert len(parents) == 2
 
 
 # --------------------------------------------------------------------------- #
@@ -354,7 +387,7 @@ def test_build_strategy_rejects_an_unknown_name():
 
 def test_build_strategy_passes_autoprobe_weights_through():
     config = StrategyConfig(
-        name="autoprobe",
+        name="acquisition",
         weights={"coverage_gap": 0.8, "uncertainty": 0.1, "recent_discovery_yield": 0.1},
     )
     assert build_strategy(config).weights["coverage_gap"] == 0.8

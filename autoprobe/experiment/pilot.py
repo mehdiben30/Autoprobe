@@ -93,6 +93,7 @@ def run_experiment(
     initial_archive_path: str | Path | None = None,
     seed_families_path: str | Path | None = DEFAULT_SEED_FAMILIES,
     max_iterations: int | None = None,
+    directory: str | Path | None = None,
 ) -> ExperimentSummary:
     """Run one strategy to its limits and return what it produced."""
     if config.live:
@@ -104,7 +105,7 @@ def run_experiment(
 
     niches = NicheCatalog.from_yaml(config.niches_file)
     repository = ExperimentRepository.open(
-        config, strategy=strategy_name, resume=resume, force=force
+        config, strategy=strategy_name, resume=resume, force=force, directory=directory
     )
 
     ledger = BudgetLedger.load(

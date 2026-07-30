@@ -7,8 +7,8 @@ is attributable to the selection rule and to nothing else.
 
 import random
 
-from autoprobe.exploration.autoprobe_strategy import (
-    AutoProbeStrategy,
+from autoprobe.exploration.acquisition_strategy import (
+    AcquisitionStrategy,
     coverage_gap,
     uncertainty,
 )
@@ -26,7 +26,7 @@ from autoprobe.schemas.experiment import StrategyConfig
 STRATEGIES: dict[str, type[ExplorationStrategy]] = {
     RandomStrategy.name: RandomStrategy,
     NoveltyStrategy.name: NoveltyStrategy,
-    AutoProbeStrategy.name: AutoProbeStrategy,
+    AcquisitionStrategy.name: AcquisitionStrategy,
 }
 
 
@@ -38,8 +38,8 @@ def build_strategy(
         raise KeyError(f"unknown strategy {config.name!r}; available: {sorted(STRATEGIES)}")
 
     max_parents = int(config.parameters.get("max_parents", 2))
-    if config.name == AutoProbeStrategy.name:
-        return AutoProbeStrategy(
+    if config.name == AcquisitionStrategy.name:
+        return AcquisitionStrategy(
             weights=config.weights or None, max_parents=max_parents, memory=memory
         )
     return STRATEGIES[config.name](max_parents=max_parents, memory=memory)
@@ -58,7 +58,7 @@ __all__ = [
     "DEFAULT_MEMORY_WINDOW",
     "NOVELTY_PROMPT_HINT",
     "STRATEGIES",
-    "AutoProbeStrategy",
+    "AcquisitionStrategy",
     "ExplorationMemory",
     "ExplorationStrategy",
     "NoveltyStrategy",
