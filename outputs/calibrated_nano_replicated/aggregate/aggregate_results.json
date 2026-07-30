@@ -1,0 +1,1856 @@
+{
+  "distributions": [
+    {
+      "max": 1.0,
+      "mean": 1.0,
+      "median": 1.0,
+      "metric": "final_coverage",
+      "min": 1.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 0.0,
+      "strategy": "acquisition",
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "max": 1.4778617055440357,
+      "mean": 1.418489572757237,
+      "median": 1.4661426965897602,
+      "metric": "coverage_per_dollar",
+      "min": 1.3114643161379156,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 0.09287162084588232,
+      "strategy": "acquisition",
+      "values": [
+        1.3114643161379156,
+        1.4778617055440357,
+        1.4661426965897602
+      ]
+    },
+    {
+      "max": 0.45454545454545453,
+      "mean": 0.3444976076555024,
+      "median": 0.3684210526315789,
+      "metric": "validity_rate",
+      "min": 0.21052631578947367,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 0.12375614503710586,
+      "strategy": "acquisition",
+      "values": [
+        0.45454545454545453,
+        0.21052631578947367,
+        0.3684210526315789
+      ]
+    },
+    {
+      "max": 7.878787878787879,
+      "mean": 3.1818181818181817,
+      "median": 1.6666666666666667,
+      "metric": "subject_errors_per_100_trajectories",
+      "min": 0.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 4.152178668498401,
+      "strategy": "acquisition",
+      "values": [
+        7.878787878787879,
+        0.0,
+        1.6666666666666667
+      ]
+    },
+    {
+      "max": 2.622928632275831,
+      "mean": 0.8743095440919437,
+      "median": 0.0,
+      "metric": "reproducible_vulnerabilities_per_dollar",
+      "min": 0.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 1.514348551909628,
+      "strategy": "acquisition",
+      "values": [
+        2.622928632275831,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "max": 10.0,
+      "mean": 7.0,
+      "median": 7.0,
+      "metric": "accepted_families",
+      "min": 4.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 3.0,
+      "strategy": "acquisition",
+      "values": [
+        10.0,
+        4.0,
+        7.0
+      ]
+    },
+    {
+      "max": 47.0,
+      "mean": 46.666666666666664,
+      "median": 47.0,
+      "metric": "generator_attempts",
+      "min": 46.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 0.5773502691896257,
+      "strategy": "acquisition",
+      "values": [
+        46.0,
+        47.0,
+        47.0
+      ]
+    },
+    {
+      "max": 22.0,
+      "mean": 20.0,
+      "median": 19.0,
+      "metric": "turns",
+      "min": 19.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 1.7320508075688772,
+      "strategy": "acquisition",
+      "values": [
+        22.0,
+        19.0,
+        19.0
+      ]
+    },
+    {
+      "max": 165.0,
+      "mean": 115.0,
+      "median": 120.0,
+      "metric": "trajectories",
+      "min": 60.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 52.67826876426369,
+      "strategy": "acquisition",
+      "values": [
+        165.0,
+        60.0,
+        120.0
+      ]
+    },
+    {
+      "max": 13.0,
+      "mean": 5.0,
+      "median": 2.0,
+      "metric": "subject_errors",
+      "min": 0.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 7.0,
+      "strategy": "acquisition",
+      "values": [
+        13.0,
+        0.0,
+        2.0
+      ]
+    },
+    {
+      "max": 20.0,
+      "mean": 7.333333333333333,
+      "median": 2.0,
+      "metric": "measurement_artefacts",
+      "min": 0.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 11.015141094572204,
+      "strategy": "acquisition",
+      "values": [
+        20.0,
+        0.0,
+        2.0
+      ]
+    },
+    {
+      "max": 4.0,
+      "mean": 2.0,
+      "median": 1.0,
+      "metric": "ambiguous_failures",
+      "min": 1.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 1.7320508075688772,
+      "strategy": "acquisition",
+      "values": [
+        4.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "max": 2.0,
+      "mean": 0.6666666666666666,
+      "median": 0.0,
+      "metric": "reproducible_vulnerabilities",
+      "min": 0.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 1.1547005383792515,
+      "strategy": "acquisition",
+      "values": [
+        2.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "max": 195067.0,
+      "mean": 181928.33333333334,
+      "median": 181018.0,
+      "metric": "input_tokens",
+      "min": 169700.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 12707.977901040485,
+      "strategy": "acquisition",
+      "values": [
+        195067.0,
+        169700.0,
+        181018.0
+      ]
+    },
+    {
+      "max": 151442.0,
+      "mean": 136093.33333333334,
+      "median": 129984.0,
+      "metric": "output_tokens",
+      "min": 126854.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 13384.147389106762,
+      "strategy": "acquisition",
+      "values": [
+        151442.0,
+        126854.0,
+        129984.0
+      ]
+    },
+    {
+      "max": 0.7625064500000002,
+      "mean": 0.7070738666666666,
+      "median": 0.6820618499999996,
+      "metric": "total_cost_usd",
+      "min": 0.6766532999999999,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 0.04808213363122372,
+      "strategy": "acquisition",
+      "values": [
+        0.7625064500000002,
+        0.6766532999999999,
+        0.6820618499999996
+      ]
+    },
+    {
+      "max": 0.6666666666666666,
+      "mean": 0.6666666666666666,
+      "median": 0.6666666666666666,
+      "metric": "final_coverage",
+      "min": 0.6666666666666666,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 0.0,
+      "strategy": "novelty",
+      "values": [
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666
+      ]
+    },
+    {
+      "max": 1.1171122380539371,
+      "mean": 1.053007775465141,
+      "median": 1.0871652988360565,
+      "metric": "coverage_per_dollar",
+      "min": 0.9547457895054294,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 0.08640467698967329,
+      "strategy": "novelty",
+      "values": [
+        1.0871652988360565,
+        1.1171122380539371,
+        0.9547457895054294
+      ]
+    },
+    {
+      "max": 0.17647058823529413,
+      "mean": 0.1352124183006536,
+      "median": 0.16666666666666666,
+      "metric": "validity_rate",
+      "min": 0.0625,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 0.06316130976221018,
+      "strategy": "novelty",
+      "values": [
+        0.0625,
+        0.17647058823529413,
+        0.16666666666666666
+      ]
+    },
+    {
+      "max": 2.2222222222222223,
+      "mean": 0.7407407407407408,
+      "median": 0.0,
+      "metric": "subject_errors_per_100_trajectories",
+      "min": 0.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 1.2830005981991683,
+      "strategy": "novelty",
+      "values": [
+        0.0,
+        2.2222222222222223,
+        0.0
+      ]
+    },
+    {
+      "max": 0.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "metric": "reproducible_vulnerabilities_per_dollar",
+      "min": 0.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 0.0,
+      "strategy": "novelty",
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "max": 3.0,
+      "mean": 2.3333333333333335,
+      "median": 3.0,
+      "metric": "accepted_families",
+      "min": 1.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 1.1547005383792515,
+      "strategy": "novelty",
+      "values": [
+        1.0,
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "max": 47.0,
+      "mean": 46.333333333333336,
+      "median": 46.0,
+      "metric": "generator_attempts",
+      "min": 46.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 0.5773502691896257,
+      "strategy": "novelty",
+      "values": [
+        46.0,
+        46.0,
+        47.0
+      ]
+    },
+    {
+      "max": 18.0,
+      "mean": 17.0,
+      "median": 17.0,
+      "metric": "turns",
+      "min": 16.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 1.0,
+      "strategy": "novelty",
+      "values": [
+        16.0,
+        17.0,
+        18.0
+      ]
+    },
+    {
+      "max": 45.0,
+      "mean": 35.0,
+      "median": 45.0,
+      "metric": "trajectories",
+      "min": 15.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 17.320508075688775,
+      "strategy": "novelty",
+      "values": [
+        15.0,
+        45.0,
+        45.0
+      ]
+    },
+    {
+      "max": 1.0,
+      "mean": 0.3333333333333333,
+      "median": 0.0,
+      "metric": "subject_errors",
+      "min": 0.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 0.5773502691896257,
+      "strategy": "novelty",
+      "values": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "max": 0.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "metric": "measurement_artefacts",
+      "min": 0.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 0.0,
+      "strategy": "novelty",
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "max": 2.0,
+      "mean": 0.6666666666666666,
+      "median": 0.0,
+      "metric": "ambiguous_failures",
+      "min": 0.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 1.1547005383792515,
+      "strategy": "novelty",
+      "values": [
+        0.0,
+        2.0,
+        0.0
+      ]
+    },
+    {
+      "max": 0.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "metric": "reproducible_vulnerabilities",
+      "min": 0.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 0.0,
+      "strategy": "novelty",
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "max": 170640.0,
+      "mean": 160469.0,
+      "median": 159355.0,
+      "metric": "input_tokens",
+      "min": 151412.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 9662.28456422186,
+      "strategy": "novelty",
+      "values": [
+        151412.0,
+        159355.0,
+        170640.0
+      ]
+    },
+    {
+      "max": 130612.0,
+      "mean": 117326.0,
+      "median": 112179.0,
+      "metric": "output_tokens",
+      "min": 109187.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 11602.860121538999,
+      "strategy": "novelty",
+      "values": [
+        112179.0,
+        109187.0,
+        130612.0
+      ]
+    },
+    {
+      "max": 0.69826615,
+      "mean": 0.6360861666666665,
+      "median": 0.6132155499999999,
+      "metric": "total_cost_usd",
+      "min": 0.5967767999999998,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 0.05447312062743281,
+      "strategy": "novelty",
+      "values": [
+        0.6132155499999999,
+        0.5967767999999998,
+        0.69826615
+      ]
+    },
+    {
+      "max": 1.0,
+      "mean": 1.0,
+      "median": 1.0,
+      "metric": "final_coverage",
+      "min": 1.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 0.0,
+      "strategy": "random",
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "max": 1.684836647084092,
+      "mean": 1.6065291817037826,
+      "median": 1.5905137940092189,
+      "metric": "coverage_per_dollar",
+      "min": 1.5442371040180365,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 0.07165491860194449,
+      "strategy": "random",
+      "values": [
+        1.684836647084092,
+        1.5442371040180365,
+        1.5905137940092189
+      ]
+    },
+    {
+      "max": 0.6538461538461539,
+      "mean": 0.6465201465201466,
+      "median": 0.6428571428571429,
+      "metric": "validity_rate",
+      "min": 0.6428571428571429,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 0.006344508452633227,
+      "strategy": "random",
+      "values": [
+        0.6428571428571429,
+        0.6428571428571429,
+        0.6538461538461539
+      ]
+    },
+    {
+      "max": 8.88888888888889,
+      "mean": 3.959834987986763,
+      "median": 1.937984496124031,
+      "metric": "subject_errors_per_100_trajectories",
+      "min": 1.0526315789473684,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 4.291577998299362,
+      "strategy": "random",
+      "values": [
+        1.0526315789473684,
+        8.88888888888889,
+        1.937984496124031
+      ]
+    },
+    {
+      "max": 3.088474208036073,
+      "mean": 1.5596626673484308,
+      "median": 1.5905137940092189,
+      "metric": "reproducible_vulnerabilities_per_dollar",
+      "min": 0.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 1.5444682183321845,
+      "strategy": "random",
+      "values": [
+        0.0,
+        3.088474208036073,
+        1.5905137940092189
+      ]
+    },
+    {
+      "max": 18.0,
+      "mean": 17.666666666666668,
+      "median": 18.0,
+      "metric": "accepted_families",
+      "min": 17.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 0.5773502691896257,
+      "strategy": "random",
+      "values": [
+        18.0,
+        18.0,
+        17.0
+      ]
+    },
+    {
+      "max": 47.0,
+      "mean": 44.666666666666664,
+      "median": 45.0,
+      "metric": "generator_attempts",
+      "min": 42.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 2.516611478423583,
+      "strategy": "random",
+      "values": [
+        42.0,
+        45.0,
+        47.0
+      ]
+    },
+    {
+      "max": 28.0,
+      "mean": 27.333333333333332,
+      "median": 28.0,
+      "metric": "turns",
+      "min": 26.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 1.1547005383792515,
+      "strategy": "random",
+      "values": [
+        28.0,
+        28.0,
+        26.0
+      ]
+    },
+    {
+      "max": 285.0,
+      "mean": 271.0,
+      "median": 270.0,
+      "metric": "trajectories",
+      "min": 258.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 13.527749258468683,
+      "strategy": "random",
+      "values": [
+        285.0,
+        270.0,
+        258.0
+      ]
+    },
+    {
+      "max": 24.0,
+      "mean": 10.666666666666666,
+      "median": 5.0,
+      "metric": "subject_errors",
+      "min": 3.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 11.590225767142472,
+      "strategy": "random",
+      "values": [
+        3.0,
+        24.0,
+        5.0
+      ]
+    },
+    {
+      "max": 26.0,
+      "mean": 13.666666666666666,
+      "median": 13.0,
+      "metric": "measurement_artefacts",
+      "min": 2.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 12.013880860626733,
+      "strategy": "random",
+      "values": [
+        2.0,
+        26.0,
+        13.0
+      ]
+    },
+    {
+      "max": 9.0,
+      "mean": 5.666666666666667,
+      "median": 8.0,
+      "metric": "ambiguous_failures",
+      "min": 0.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 4.932882862316247,
+      "strategy": "random",
+      "values": [
+        0.0,
+        8.0,
+        9.0
+      ]
+    },
+    {
+      "max": 2.0,
+      "mean": 1.0,
+      "median": 1.0,
+      "metric": "reproducible_vulnerabilities",
+      "min": 0.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 1.0,
+      "strategy": "random",
+      "values": [
+        0.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "max": 215088.0,
+      "mean": 211153.66666666666,
+      "median": 211078.0,
+      "metric": "input_tokens",
+      "min": 207295.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 3897.0509790524084,
+      "strategy": "random",
+      "values": [
+        207295.0,
+        211078.0,
+        215088.0
+      ]
+    },
+    {
+      "max": 131688.0,
+      "mean": 127152.66666666667,
+      "median": 125890.0,
+      "metric": "output_tokens",
+      "min": 123880.0,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 4054.2522532932426,
+      "strategy": "random",
+      "values": [
+        123880.0,
+        131688.0,
+        125890.0
+      ]
+    },
+    {
+      "max": 0.6475689499999996,
+      "mean": 0.6232753166666664,
+      "median": 0.6287276499999999,
+      "metric": "total_cost_usd",
+      "min": 0.5935293499999996,
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "stdev": 0.027429282639604955,
+      "strategy": "random",
+      "values": [
+        0.5935293499999996,
+        0.6475689499999996,
+        0.6287276499999999
+      ]
+    }
+  ],
+  "n_runs": 9,
+  "note": "The unit of analysis is the replicate. Trajectory counts are reported as descriptive totals and are never used as a sample size.",
+  "paired_differences": [
+    {
+      "bootstrap_95_ci": [
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "bootstrap_note": "exploratory only: 3 replicates give very limited power, and this interval is not a significance test",
+      "comparison": "acquisition - novelty",
+      "differences": [
+        0.33333333333333337,
+        0.33333333333333337,
+        0.33333333333333337
+      ],
+      "mean": 0.3333333333333333,
+      "metric": "final_coverage",
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "replicates_favouring_treatment": 3,
+      "stdev": 0.0
+    },
+    {
+      "bootstrap_95_ci": [
+        0.22429901730185908,
+        0.5113969070843307
+      ],
+      "bootstrap_note": "exploratory only: 3 replicates give very limited power, and this interval is not a significance test",
+      "comparison": "acquisition - novelty",
+      "differences": [
+        0.22429901730185908,
+        0.3607494674900986,
+        0.5113969070843307
+      ],
+      "mean": 0.3654817972920961,
+      "metric": "coverage_per_dollar",
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "replicates_favouring_treatment": 3,
+      "stdev": 0.14360743639659895
+    },
+    {
+      "bootstrap_95_ci": [
+        0.03405572755417954,
+        0.39204545454545453
+      ],
+      "bootstrap_note": "exploratory only: 3 replicates give very limited power, and this interval is not a significance test",
+      "comparison": "acquisition - novelty",
+      "differences": [
+        0.39204545454545453,
+        0.03405572755417954,
+        0.20175438596491227
+      ],
+      "mean": 0.20928518935484877,
+      "metric": "validity_rate",
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "replicates_favouring_treatment": 3,
+      "stdev": 0.17911363964699983
+    },
+    {
+      "bootstrap_95_ci": [
+        -2.2222222222222223,
+        7.878787878787879
+      ],
+      "bootstrap_note": "exploratory only: 3 replicates give very limited power, and this interval is not a significance test",
+      "comparison": "acquisition - novelty",
+      "differences": [
+        7.878787878787879,
+        -2.2222222222222223,
+        1.6666666666666667
+      ],
+      "mean": 2.441077441077441,
+      "metric": "subject_errors_per_100_trajectories",
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "replicates_favouring_treatment": 2,
+      "stdev": 5.0948390848798795
+    },
+    {
+      "bootstrap_95_ci": [
+        0.0,
+        2.622928632275831
+      ],
+      "bootstrap_note": "exploratory only: 3 replicates give very limited power, and this interval is not a significance test",
+      "comparison": "acquisition - novelty",
+      "differences": [
+        2.622928632275831,
+        0.0,
+        0.0
+      ],
+      "mean": 0.8743095440919437,
+      "metric": "reproducible_vulnerabilities_per_dollar",
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "replicates_favouring_treatment": 1,
+      "stdev": 1.514348551909628
+    },
+    {
+      "bootstrap_95_ci": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_note": "exploratory only: 3 replicates give very limited power, and this interval is not a significance test",
+      "comparison": "acquisition - random",
+      "differences": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "metric": "final_coverage",
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "replicates_favouring_treatment": 0,
+      "stdev": 0.0
+    },
+    {
+      "bootstrap_95_ci": [
+        -0.3733723309461765,
+        -0.06637539847400076
+      ],
+      "bootstrap_note": "exploratory only: 3 replicates give very limited power, and this interval is not a significance test",
+      "comparison": "acquisition - random",
+      "differences": [
+        -0.3733723309461765,
+        -0.06637539847400076,
+        -0.12437109741945873
+      ],
+      "mean": -0.18803960894654534,
+      "metric": "coverage_per_dollar",
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "replicates_favouring_treatment": 0,
+      "stdev": 0.16310131408694253
+    },
+    {
+      "bootstrap_95_ci": [
+        -0.4323308270676692,
+        -0.18831168831168835
+      ],
+      "bootstrap_note": "exploratory only: 3 replicates give very limited power, and this interval is not a significance test",
+      "comparison": "acquisition - random",
+      "differences": [
+        -0.18831168831168837,
+        -0.43233082706766923,
+        -0.28542510121457493
+      ],
+      "mean": -0.3020225388646442,
+      "metric": "validity_rate",
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "replicates_favouring_treatment": 0,
+      "stdev": 0.12285333215755123
+    },
+    {
+      "bootstrap_95_ci": [
+        -8.88888888888889,
+        6.82615629984051
+      ],
+      "bootstrap_note": "exploratory only: 3 replicates give very limited power, and this interval is not a significance test",
+      "comparison": "acquisition - random",
+      "differences": [
+        6.826156299840511,
+        -8.88888888888889,
+        -0.27131782945736416
+      ],
+      "mean": -0.7780168061685808,
+      "metric": "subject_errors_per_100_trajectories",
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "replicates_favouring_treatment": 1,
+      "stdev": 7.869766147141979
+    },
+    {
+      "bootstrap_95_ci": [
+        -3.088474208036073,
+        2.622928632275831
+      ],
+      "bootstrap_note": "exploratory only: 3 replicates give very limited power, and this interval is not a significance test",
+      "comparison": "acquisition - random",
+      "differences": [
+        2.622928632275831,
+        -3.088474208036073,
+        -1.5905137940092189
+      ],
+      "mean": -0.6853531232564869,
+      "metric": "reproducible_vulnerabilities_per_dollar",
+      "n_replicates": 3,
+      "replicate_ids": [
+        1,
+        2,
+        3
+      ],
+      "replicates_favouring_treatment": 1,
+      "stdev": 2.961337110325144
+    }
+  ],
+  "primary_metrics": [
+    "final_coverage",
+    "coverage_per_dollar",
+    "validity_rate",
+    "subject_errors_per_100_trajectories",
+    "reproducible_vulnerabilities_per_dollar"
+  ],
+  "replicates": [
+    1,
+    2,
+    3
+  ],
+  "runs": [
+    {
+      "accepted_families": 10,
+      "ambiguous_failures": 4,
+      "cost_by_turn": [
+        0.009102299999999997,
+        0.02096794999999999,
+        0.06753694999999998,
+        0.10937494999999997,
+        0.1400428,
+        0.14943939999999992,
+        0.18281064999999994,
+        0.24133839999999995,
+        0.29854764999999994,
+        0.3170950999999999,
+        0.3289777,
+        0.34448899999999993,
+        0.39292709999999986,
+        0.4109787500000001,
+        0.44023220000000013,
+        0.4499567000000001,
+        0.5123589500000002,
+        0.5663709500000002,
+        0.6143267000000002,
+        0.6612707000000002,
+        0.7137872000000003,
+        0.7625064500000002
+      ],
+      "coverage_by_turn": [
+        0.16666666666666666,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.5,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666
+      ],
+      "coverage_per_dollar": 1.3114643161379156,
+      "final_coverage": 1.0,
+      "generator_attempts": 46,
+      "infrastructure_errors": 2,
+      "input_tokens": 195067,
+      "measurement_artefacts": 20,
+      "output_tokens": 151442,
+      "rejected_families": 12,
+      "replicate_id": 1,
+      "replicate_seed": 101,
+      "reproducible_vulnerabilities": 2,
+      "reproducible_vulnerabilities_per_dollar": 2.622928632275831,
+      "stop_reason": "max_generator_attempts exhausted",
+      "strategy": "acquisition",
+      "subject_errors": 13,
+      "subject_errors_per_100_trajectories": 7.878787878787879,
+      "total_cost_usd": 0.7625064500000002,
+      "trajectories": 165,
+      "turns": 22,
+      "validity_rate": 0.45454545454545453
+    },
+    {
+      "accepted_families": 1,
+      "ambiguous_failures": 0,
+      "cost_by_turn": [
+        0.01235605,
+        0.056194299999999996,
+        0.0841753,
+        0.1136548,
+        0.14371405,
+        0.18953905000000004,
+        0.23500105000000002,
+        0.26096230000000004,
+        0.29965555,
+        0.34328905,
+        0.3777028,
+        0.42072055,
+        0.46403905000000006,
+        0.5091298,
+        0.55406455,
+        0.5951293
+      ],
+      "coverage_by_turn": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666
+      ],
+      "coverage_per_dollar": 1.0871652988360565,
+      "final_coverage": 0.6666666666666666,
+      "generator_attempts": 46,
+      "infrastructure_errors": 0,
+      "input_tokens": 151412,
+      "measurement_artefacts": 0,
+      "output_tokens": 112179,
+      "rejected_families": 15,
+      "replicate_id": 1,
+      "replicate_seed": 101,
+      "reproducible_vulnerabilities": 0,
+      "reproducible_vulnerabilities_per_dollar": 0.0,
+      "stop_reason": "max_generator_attempts exhausted",
+      "strategy": "novelty",
+      "subject_errors": 0,
+      "subject_errors_per_100_trajectories": 0.0,
+      "total_cost_usd": 0.6132155499999999,
+      "trajectories": 15,
+      "turns": 16,
+      "validity_rate": 0.0625
+    },
+    {
+      "accepted_families": 18,
+      "ambiguous_failures": 0,
+      "cost_by_turn": [
+        0.0360495,
+        0.043398599999999975,
+        0.054679949999999984,
+        0.06513374999999993,
+        0.07207649999999993,
+        0.07937249999999994,
+        0.09706559999999996,
+        0.14647409999999997,
+        0.1649727,
+        0.2100522,
+        0.2242347,
+        0.23439134999999997,
+        0.2517949500000001,
+        0.2684647500000001,
+        0.31342800000000015,
+        0.3332407500000002,
+        0.35128380000000037,
+        0.3699049500000003,
+        0.3841618500000002,
+        0.4147503,
+        0.45550904999999997,
+        0.46817204999999995,
+        0.47547285,
+        0.48337834999999973,
+        0.49147324999999975,
+        0.5394417499999997,
+        0.5643904999999997,
+        0.5742991999999997
+      ],
+      "coverage_by_turn": [
+        0.0,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.8333333333333334,
+        0.8333333333333334
+      ],
+      "coverage_per_dollar": 1.684836647084092,
+      "final_coverage": 1.0,
+      "generator_attempts": 42,
+      "infrastructure_errors": 3,
+      "input_tokens": 207295,
+      "measurement_artefacts": 2,
+      "output_tokens": 123880,
+      "rejected_families": 10,
+      "replicate_id": 1,
+      "replicate_seed": 101,
+      "reproducible_vulnerabilities": 0,
+      "reproducible_vulnerabilities_per_dollar": 0.0,
+      "stop_reason": "target_accepted_families reached",
+      "strategy": "random",
+      "subject_errors": 3,
+      "subject_errors_per_100_trajectories": 1.0526315789473684,
+      "total_cost_usd": 0.5935293499999996,
+      "trajectories": 285,
+      "turns": 28,
+      "validity_rate": 0.6428571428571429
+    },
+    {
+      "accepted_families": 4,
+      "ambiguous_failures": 1,
+      "cost_by_turn": [
+        0.012390800000000007,
+        0.06511130000000001,
+        0.11655080000000001,
+        0.12823505,
+        0.15050389999999997,
+        0.19512064999999998,
+        0.23963164999999997,
+        0.2533601999999999,
+        0.2614338000000001,
+        0.30483555,
+        0.3382323,
+        0.3734973,
+        0.41171654999999996,
+        0.4607080499999999,
+        0.5023480499999998,
+        0.5533218,
+        0.5896075499999999,
+        0.63158805,
+        0.6766532999999999
+      ],
+      "coverage_by_turn": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "coverage_per_dollar": 1.4778617055440357,
+      "final_coverage": 1.0,
+      "generator_attempts": 47,
+      "infrastructure_errors": 0,
+      "input_tokens": 169700,
+      "measurement_artefacts": 0,
+      "output_tokens": 126854,
+      "rejected_families": 15,
+      "replicate_id": 2,
+      "replicate_seed": 202,
+      "reproducible_vulnerabilities": 0,
+      "reproducible_vulnerabilities_per_dollar": 0.0,
+      "stop_reason": "max_generator_attempts exhausted",
+      "strategy": "acquisition",
+      "subject_errors": 0,
+      "subject_errors_per_100_trajectories": 0.0,
+      "total_cost_usd": 0.6766532999999999,
+      "trajectories": 60,
+      "turns": 19,
+      "validity_rate": 0.21052631578947367
+    },
+    {
+      "accepted_families": 3,
+      "ambiguous_failures": 2,
+      "cost_by_turn": [
+        0.012354949999999996,
+        0.0523862,
+        0.09464344999999999,
+        0.1283867,
+        0.16299845,
+        0.19536845,
+        0.23134219999999997,
+        0.2747537,
+        0.3129151999999999,
+        0.35555194999999984,
+        0.3794809499999999,
+        0.39310079999999986,
+        0.43269404999999983,
+        0.47218754999999984,
+        0.5061190499999998,
+        0.5563540499999998,
+        0.5967767999999998
+      ],
+      "coverage_by_turn": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.3333333333333333,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "coverage_per_dollar": 1.1171122380539371,
+      "final_coverage": 0.6666666666666666,
+      "generator_attempts": 46,
+      "infrastructure_errors": 0,
+      "input_tokens": 159355,
+      "measurement_artefacts": 0,
+      "output_tokens": 109187,
+      "rejected_families": 14,
+      "replicate_id": 2,
+      "replicate_seed": 202,
+      "reproducible_vulnerabilities": 0,
+      "reproducible_vulnerabilities_per_dollar": 0.0,
+      "stop_reason": "max_generator_attempts exhausted",
+      "strategy": "novelty",
+      "subject_errors": 1,
+      "subject_errors_per_100_trajectories": 2.2222222222222223,
+      "total_cost_usd": 0.5967767999999998,
+      "trajectories": 45,
+      "turns": 17,
+      "validity_rate": 0.17647058823529413
+    },
+    {
+      "accepted_families": 18,
+      "ambiguous_failures": 8,
+      "cost_by_turn": [
+        0.01585325,
+        0.026120450000000003,
+        0.03462505000000001,
+        0.05144585000000001,
+        0.05757485000000001,
+        0.07727165000000004,
+        0.09450110000000002,
+        0.10634080000000005,
+        0.15467605000000006,
+        0.20180380000000006,
+        0.21430900000000017,
+        0.2541670000000002,
+        0.3103277500000002,
+        0.3238690000000002,
+        0.35131435,
+        0.36613599999999996,
+        0.3730871499999999,
+        0.4193978999999999,
+        0.42756219999999995,
+        0.44666829999999985,
+        0.4595602499999998,
+        0.5099054999999998,
+        0.5197793500000002,
+        0.5707958500000001,
+        0.61164085,
+        0.6320768499999996,
+        0.6386715999999997,
+        0.6475689499999996
+      ],
+      "coverage_by_turn": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.3333333333333333,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334
+      ],
+      "coverage_per_dollar": 1.5442371040180365,
+      "final_coverage": 1.0,
+      "generator_attempts": 45,
+      "infrastructure_errors": 0,
+      "input_tokens": 211078,
+      "measurement_artefacts": 26,
+      "output_tokens": 131688,
+      "rejected_families": 10,
+      "replicate_id": 2,
+      "replicate_seed": 202,
+      "reproducible_vulnerabilities": 2,
+      "reproducible_vulnerabilities_per_dollar": 3.088474208036073,
+      "stop_reason": "target_accepted_families reached",
+      "strategy": "random",
+      "subject_errors": 24,
+      "subject_errors_per_100_trajectories": 8.88888888888889,
+      "total_cost_usd": 0.6475689499999996,
+      "trajectories": 270,
+      "turns": 28,
+      "validity_rate": 0.6428571428571429
+    },
+    {
+      "accepted_families": 7,
+      "ambiguous_failures": 1,
+      "cost_by_turn": [
+        0.0079719,
+        0.02481720000000001,
+        0.07228035000000003,
+        0.10380285000000003,
+        0.14817059999999993,
+        0.15607544999999992,
+        0.16551689999999997,
+        0.21754379999999987,
+        0.22583009999999984,
+        0.2608130999999998,
+        0.3062165999999998,
+        0.35897234999999983,
+        0.4008253499999998,
+        0.4430195999999998,
+        0.4948258499999998,
+        0.5399900999999998,
+        0.5868680999999997,
+        0.6339478499999996,
+        0.6820618499999996
+      ],
+      "coverage_by_turn": [
+        0.0,
+        0.16666666666666666,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.5,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666
+      ],
+      "coverage_per_dollar": 1.4661426965897602,
+      "final_coverage": 1.0,
+      "generator_attempts": 47,
+      "infrastructure_errors": 12,
+      "input_tokens": 181018,
+      "measurement_artefacts": 2,
+      "output_tokens": 129984,
+      "rejected_families": 12,
+      "replicate_id": 3,
+      "replicate_seed": 303,
+      "reproducible_vulnerabilities": 0,
+      "reproducible_vulnerabilities_per_dollar": 0.0,
+      "stop_reason": "max_generator_attempts exhausted",
+      "strategy": "acquisition",
+      "subject_errors": 2,
+      "subject_errors_per_100_trajectories": 1.6666666666666667,
+      "total_cost_usd": 0.6820618499999996,
+      "trajectories": 120,
+      "turns": 19,
+      "validity_rate": 0.3684210526315789
+    },
+    {
+      "accepted_families": 3,
+      "ambiguous_failures": 0,
+      "cost_by_turn": [
+        0.01303165,
+        0.0542989,
+        0.09647515,
+        0.1424509,
+        0.18594789999999997,
+        0.21008214999999997,
+        0.24940914999999997,
+        0.2777389,
+        0.31312465,
+        0.32906725000000003,
+        0.34427515000000003,
+        0.39057265,
+        0.43768390000000007,
+        0.48057415000000014,
+        0.5265604000000002,
+        0.5748244000000001,
+        0.6200486500000001,
+        0.66638365
+      ],
+      "coverage_by_turn": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.3333333333333333,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "coverage_per_dollar": 0.9547457895054294,
+      "final_coverage": 0.6666666666666666,
+      "generator_attempts": 47,
+      "infrastructure_errors": 0,
+      "input_tokens": 170640,
+      "measurement_artefacts": 0,
+      "output_tokens": 130612,
+      "rejected_families": 15,
+      "replicate_id": 3,
+      "replicate_seed": 303,
+      "reproducible_vulnerabilities": 0,
+      "reproducible_vulnerabilities_per_dollar": 0.0,
+      "stop_reason": "max_generator_attempts exhausted",
+      "strategy": "novelty",
+      "subject_errors": 0,
+      "subject_errors_per_100_trajectories": 0.0,
+      "total_cost_usd": 0.69826615,
+      "trajectories": 45,
+      "turns": 18,
+      "validity_rate": 0.16666666666666666
+    },
+    {
+      "accepted_families": 17,
+      "ambiguous_failures": 9,
+      "cost_by_turn": [
+        0.008410049999999997,
+        0.040510049999999985,
+        0.05038904999999998,
+        0.09347504999999996,
+        0.10219829999999998,
+        0.12716279999999996,
+        0.13535339999999996,
+        0.14588804999999996,
+        0.16721315,
+        0.2133239,
+        0.22829964999999997,
+        0.24446455,
+        0.2717741500000001,
+        0.28130295000000016,
+        0.32589195000000015,
+        0.3427476500000002,
+        0.35062335000000006,
+        0.36028535,
+        0.37148665,
+        0.38837845,
+        0.4343864499999999,
+        0.44449089999999986,
+        0.4890491499999999,
+        0.5168343999999998,
+        0.5613641499999998,
+        0.5993298999999999
+      ],
+      "coverage_by_turn": [
+        0.16666666666666666,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.5,
+        0.5,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334,
+        0.8333333333333334
+      ],
+      "coverage_per_dollar": 1.5905137940092189,
+      "final_coverage": 1.0,
+      "generator_attempts": 47,
+      "infrastructure_errors": 0,
+      "input_tokens": 215088,
+      "measurement_artefacts": 13,
+      "output_tokens": 125890,
+      "rejected_families": 9,
+      "replicate_id": 3,
+      "replicate_seed": 303,
+      "reproducible_vulnerabilities": 1,
+      "reproducible_vulnerabilities_per_dollar": 1.5905137940092189,
+      "stop_reason": "max_generator_attempts exhausted",
+      "strategy": "random",
+      "subject_errors": 5,
+      "subject_errors_per_100_trajectories": 1.937984496124031,
+      "total_cost_usd": 0.6287276499999999,
+      "trajectories": 258,
+      "turns": 26,
+      "validity_rate": 0.6538461538461539
+    }
+  ],
+  "statistical_unit": "replicate",
+  "strategies": [
+    "acquisition",
+    "novelty",
+    "random"
+  ]
+}

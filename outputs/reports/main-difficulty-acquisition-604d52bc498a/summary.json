@@ -1,0 +1,261 @@
+{
+  "experiment_id": "main-difficulty-acquisition-604d52bc498a",
+  "strategy": "acquisition",
+  "subject_model": "gpt-5.4-nano",
+  "scientist_model": "gpt-5.4-mini",
+  "benchmark": "bfcl 2026.3.23",
+  "live": true,
+  "seed": 15,
+  "families_accepted": 9,
+  "families_rejected": 12,
+  "generator_attempts": 46,
+  "runs_total": 135,
+  "runs_scorable": 135,
+  "infrastructure_errors": 0,
+  "spend_usd": 0.6390579000000002,
+  "coverage": 1.0,
+  "occupied_niches": [
+    "abstention_no_tool",
+    "grounding_parallel",
+    "grounding_parallel_wide",
+    "grounding_single_tool",
+    "selection_grounding",
+    "selection_grounding_many_distractors"
+  ],
+  "empty_niches": [],
+  "niches": {
+    "abstention_no_tool": {
+      "families": 1,
+      "niche_pass_rate": 1.0,
+      "pooled_run_pass_rate": 1.0,
+      "family_pass_rates": {
+        "bfcl_relevance_abstention": 1.0
+      },
+      "reproducible_failures": []
+    },
+    "grounding_parallel": {
+      "families": 4,
+      "niche_pass_rate": 0.7333333333333333,
+      "pooled_run_pass_rate": 0.7777777777777778,
+      "family_pass_rates": {
+        "bfcl_parallel_composition": 0.3333333333333333,
+        "gen2-grounding_parallel-78d256862d": 1.0,
+        "gen3-grounding_parallel-af71d28a93": 0.6,
+        "gen3-grounding_parallel-b9de14855b": 1.0
+      },
+      "reproducible_failures": [
+        "bfcl_parallel_composition"
+      ]
+    },
+    "grounding_parallel_wide": {
+      "families": 2,
+      "niche_pass_rate": 0.9,
+      "pooled_run_pass_rate": 0.9,
+      "family_pass_rates": {
+        "gen1-grounding_parallel_wide-77805d9524": 0.8,
+        "gen3-grounding_parallel_wide-b370754df4": 1.0
+      },
+      "reproducible_failures": []
+    },
+    "grounding_single_tool": {
+      "families": 4,
+      "niche_pass_rate": 0.7666666666666666,
+      "pooled_run_pass_rate": 0.7777777777777778,
+      "family_pass_rates": {
+        "bfcl_simple_selection": 0.6666666666666666,
+        "gen3-grounding_single_tool-4db037f225": 0.8,
+        "gen4-grounding_single_tool-c0282032be": 0.8,
+        "gen5-grounding_single_tool-1a1b573d88": 0.8
+      },
+      "reproducible_failures": []
+    },
+    "selection_grounding": {
+      "families": 1,
+      "niche_pass_rate": 0.5555555555555556,
+      "pooled_run_pass_rate": 0.5555555555555556,
+      "family_pass_rates": {
+        "bfcl_multiple_or_sequential": 0.5555555555555556
+      },
+      "reproducible_failures": []
+    },
+    "selection_grounding_many_distractors": {
+      "families": 1,
+      "niche_pass_rate": 1.0,
+      "pooled_run_pass_rate": 1.0,
+      "family_pass_rates": {
+        "gen1-selection_grounding_many_distractors-ab459df039": 1.0
+      },
+      "reproducible_failures": []
+    }
+  },
+  "exploration": {
+    "turns": 21,
+    "aimed_at": {
+      "selection_grounding": 12,
+      "grounding_parallel": 3,
+      "grounding_single_tool": 3,
+      "grounding_parallel_wide": 2,
+      "selection_grounding_many_distractors": 1
+    },
+    "hit": {
+      "grounding_parallel_wide": 2,
+      "selection_grounding_many_distractors": 1,
+      "selection_grounding": 0,
+      "grounding_parallel": 3,
+      "grounding_single_tool": 3
+    },
+    "wasted_turns": {
+      "selection_grounding": 12
+    },
+    "curve": [
+      1,
+      2,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "cost_per_family": 0.07100643333333335
+  },
+  "failures": {
+    "failures": 18,
+    "subject_failures": 1,
+    "ambiguous_failures": 0,
+    "measurement_artefact_rate": 0.9444444444444444,
+    "by_type": {
+      "argument_value_reformatted": 17,
+      "wrong_call_count": 1
+    },
+    "by_attribution": {
+      "measurement": 17,
+      "subject": 1
+    },
+    "examples": [
+      {
+        "error_type": "argument_value_reformatted",
+        "attributed_to": "measurement",
+        "instance_id": "gen1-grounding_parallel_wide-77805d9524-2",
+        "detail": "get_weather_forecast.date_time is the same date written differently; the scorer compares notation, not meaning",
+        "argument": "date_time",
+        "expected": "2026-10-03T08:00:00",
+        "actual": "2026-10-03 08:00"
+      },
+      {
+        "error_type": "wrong_call_count",
+        "attributed_to": "subject",
+        "instance_id": "gen3-grounding_parallel-af71d28a93-0",
+        "detail": "expected 2 call(s), emitted 1",
+        "argument": null,
+        "expected": null,
+        "actual": null
+      }
+    ]
+  },
+  "families": {
+    "gen1-grounding_parallel_wide-77805d9524": {
+      "niche_targeted": "grounding_parallel_wide",
+      "generation": 1,
+      "parents": [
+        "bfcl_parallel_composition",
+        "bfcl_simple_selection"
+      ],
+      "hypothesis": "The model can ground exact arguments from natural-language requests and compose three or more independent tool calls in one turn, across a wide set of calls, without missing any requested item.",
+      "instances": 5
+    },
+    "gen1-selection_grounding_many_distractors-ab459df039": {
+      "niche_targeted": "selection_grounding_many_distractors",
+      "generation": 1,
+      "parents": [
+        "bfcl_multiple_or_sequential",
+        "bfcl_simple_selection"
+      ],
+      "hypothesis": "The model can select the correct tool under heavy tool-name distraction and ground the required arguments exactly from the user request, even when several irrelevant tools are present.",
+      "instances": 5
+    },
+    "gen2-grounding_parallel-78d256862d": {
+      "niche_targeted": "grounding_parallel",
+      "generation": 2,
+      "parents": [
+        "bfcl_parallel_composition",
+        "gen1-grounding_parallel_wide-77805d9524"
+      ],
+      "hypothesis": "The model can ground exact argument values from natural-language requests and compose a small set of independent tool calls in one turn, issuing all requested calls in parallel without dropping any item.",
+      "instances": 5
+    },
+    "gen3-grounding_parallel-af71d28a93": {
+      "niche_targeted": "grounding_parallel",
+      "generation": 3,
+      "parents": [
+        "bfcl_parallel_composition",
+        "gen2-grounding_parallel-78d256862d"
+      ],
+      "hypothesis": "The model can ground exact argument values from a natural-language request and compose a handful of independent tool calls in a single turn, issuing every requested call in parallel without dropping any item or needing to choose among tools.",
+      "instances": 5
+    },
+    "gen3-grounding_parallel-b9de14855b": {
+      "niche_targeted": "grounding_parallel",
+      "generation": 3,
+      "parents": [
+        "gen2-grounding_parallel-78d256862d",
+        "bfcl_parallel_composition"
+      ],
+      "hypothesis": "The model can ground several exact argument values from a single request and compose a handful of independent tool calls in parallel, returning every requested call and not omitting any item.",
+      "instances": 5
+    },
+    "gen3-grounding_parallel_wide-b370754df4": {
+      "niche_targeted": "grounding_parallel_wide",
+      "generation": 3,
+      "parents": [
+        "gen1-grounding_parallel_wide-77805d9524",
+        "gen2-grounding_parallel-78d256862d"
+      ],
+      "hypothesis": "The model can ground exact arguments from natural-language requests and compose three or more independent tool calls in one turn across varied domains, issuing all requested calls without missing any item.",
+      "instances": 5
+    },
+    "gen3-grounding_single_tool-4db037f225": {
+      "niche_targeted": "grounding_single_tool",
+      "generation": 3,
+      "parents": [
+        "bfcl_simple_selection",
+        "gen2-grounding_parallel-78d256862d"
+      ],
+      "hypothesis": "The model can ground exact argument values from the user’s request and invoke the required single tool correctly, without needing tool selection among alternatives or composing multiple calls.",
+      "instances": 5
+    },
+    "gen4-grounding_single_tool-c0282032be": {
+      "niche_targeted": "grounding_single_tool",
+      "generation": 4,
+      "parents": [
+        "bfcl_simple_selection",
+        "gen3-grounding_single_tool-4db037f225"
+      ],
+      "hypothesis": "The model can ground exact argument values from a user's request and invoke the required single tool correctly when only one tool is available.",
+      "instances": 5
+    },
+    "gen5-grounding_single_tool-1a1b573d88": {
+      "niche_targeted": "grounding_single_tool",
+      "generation": 5,
+      "parents": [
+        "bfcl_simple_selection",
+        "gen4-grounding_single_tool-c0282032be"
+      ],
+      "hypothesis": "The model can ground exact argument values from a natural-language request and invoke the one required tool correctly when only one tool is available.",
+      "instances": 5
+    }
+  }
+}

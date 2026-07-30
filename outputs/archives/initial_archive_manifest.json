@@ -1,0 +1,24 @@
+{
+  "calibration_id": "main-init",
+  "archive_hash": "991add36c773eebd02e63e05baa232b85f50205b1a0ada54ca1216844df44aab",
+  "raw_instances": 12,
+  "candidate_families": 4,
+  "validated_families": 4,
+  "rejected_families": 0,
+  "inserted_families": 4,
+  "refused_families": [],
+  "occupied_niches": [
+    "abstention_no_tool",
+    "grounding_parallel",
+    "grounding_single_tool",
+    "selection_grounding"
+  ],
+  "empty_niches": [
+    "selection_grounding_many_distractors",
+    "grounding_parallel_wide"
+  ],
+  "coverage": 0.6666666666666666,
+  "calibration_cost_usd": 0.0,
+  "unassigned_instances": [],
+  "note": "Only validated and completely evaluated families occupy a niche. Empty niches are left visibly empty."
+}

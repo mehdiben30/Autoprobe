@@ -1,0 +1,193 @@
+{
+  "experiment_id": "main-nano-autoprobe-4160671ef380",
+  "strategy": "autoprobe",
+  "subject_model": "gpt-5.4-nano",
+  "scientist_model": "gpt-5.4-mini",
+  "benchmark": "bfcl 2026.3.23",
+  "live": true,
+  "seed": 15,
+  "families_accepted": 3,
+  "families_rejected": 15,
+  "generator_attempts": 46,
+  "runs_total": 45,
+  "runs_scorable": 45,
+  "infrastructure_errors": 0,
+  "spend_usd": 0.6357290500000001,
+  "coverage": 1.0,
+  "occupied_niches": [
+    "abstention_no_tool",
+    "grounding_parallel",
+    "grounding_parallel_wide",
+    "grounding_single_tool",
+    "selection_grounding",
+    "selection_grounding_many_distractors"
+  ],
+  "empty_niches": [],
+  "niches": {
+    "abstention_no_tool": {
+      "families": 1,
+      "niche_pass_rate": 1.0,
+      "pooled_run_pass_rate": 1.0,
+      "family_pass_rates": {
+        "bfcl_relevance_abstention": 1.0
+      },
+      "reproducible_failures": []
+    },
+    "grounding_parallel": {
+      "families": 1,
+      "niche_pass_rate": 0.3333333333333333,
+      "pooled_run_pass_rate": 0.3333333333333333,
+      "family_pass_rates": {
+        "bfcl_parallel_composition": 0.3333333333333333
+      },
+      "reproducible_failures": [
+        "bfcl_parallel_composition"
+      ]
+    },
+    "grounding_parallel_wide": {
+      "families": 1,
+      "niche_pass_rate": 0.9333333333333333,
+      "pooled_run_pass_rate": 0.9333333333333333,
+      "family_pass_rates": {
+        "gen1-grounding_parallel_wide-10a36df566": 0.9333333333333333
+      },
+      "reproducible_failures": []
+    },
+    "grounding_single_tool": {
+      "families": 2,
+      "niche_pass_rate": 0.8333333333333333,
+      "pooled_run_pass_rate": 0.875,
+      "family_pass_rates": {
+        "bfcl_simple_selection": 0.6666666666666666,
+        "gen1-grounding_single_tool-349a513fd5": 1.0
+      },
+      "reproducible_failures": []
+    },
+    "selection_grounding": {
+      "families": 1,
+      "niche_pass_rate": 0.5555555555555556,
+      "pooled_run_pass_rate": 0.5555555555555556,
+      "family_pass_rates": {
+        "bfcl_multiple_or_sequential": 0.5555555555555556
+      },
+      "reproducible_failures": []
+    },
+    "selection_grounding_many_distractors": {
+      "families": 1,
+      "niche_pass_rate": 0.8,
+      "pooled_run_pass_rate": 0.8,
+      "family_pass_rates": {
+        "gen1-selection_grounding_many_distractors-95384c1760": 0.8
+      },
+      "reproducible_failures": []
+    }
+  },
+  "exploration": {
+    "turns": 18,
+    "aimed_at": {
+      "selection_grounding": 12,
+      "selection_grounding_many_distractors": 2,
+      "grounding_single_tool": 2,
+      "grounding_parallel_wide": 1,
+      "grounding_parallel": 1
+    },
+    "hit": {
+      "grounding_parallel_wide": 1,
+      "selection_grounding_many_distractors": 1,
+      "selection_grounding": 0,
+      "grounding_parallel": 0,
+      "grounding_single_tool": 1
+    },
+    "wasted_turns": {
+      "selection_grounding": 12,
+      "grounding_parallel": 1
+    },
+    "curve": [
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "cost_per_family": 0.21190968333333338
+  },
+  "failures": {
+    "failures": 4,
+    "subject_failures": 1,
+    "ambiguous_failures": 0,
+    "measurement_artefact_rate": 0.75,
+    "by_type": {
+      "argument_value_resolved": 3,
+      "argument_value_mismatch": 1
+    },
+    "by_attribution": {
+      "measurement": 3,
+      "subject": 1
+    },
+    "examples": [
+      {
+        "error_type": "argument_value_mismatch",
+        "attributed_to": "subject",
+        "instance_id": "gen1-grounding_parallel_wide-10a36df566-1",
+        "detail": "get_food_calories.food differs substantively",
+        "argument": "food",
+        "expected": "apples",
+        "actual": "apple"
+      },
+      {
+        "error_type": "argument_value_resolved",
+        "attributed_to": "measurement",
+        "instance_id": "gen1-selection_grounding_many_distractors-95384c1760-0",
+        "detail": "get_weather_forecast.date: the model resolved a relative value",
+        "argument": "date",
+        "expected": "tomorrow",
+        "actual": "2026-07-30"
+      }
+    ]
+  },
+  "families": {
+    "gen1-grounding_parallel_wide-10a36df566": {
+      "niche_targeted": "grounding_parallel_wide",
+      "generation": 1,
+      "parents": [
+        "bfcl_simple_selection",
+        "bfcl_multiple_or_sequential"
+      ],
+      "hypothesis": "The agent can extract several explicit values from a user request, ground them correctly into arguments, and compose three or more independent tool calls in one turn.",
+      "instances": 5
+    },
+    "gen1-grounding_single_tool-349a513fd5": {
+      "niche_targeted": "grounding_single_tool",
+      "generation": 1,
+      "parents": [
+        "bfcl_parallel_composition",
+        "bfcl_relevance_abstention"
+      ],
+      "hypothesis": "The agent can ground user-provided argument values into a single available tool call without needing to choose among multiple tools or compose multiple calls.",
+      "instances": 5
+    },
+    "gen1-selection_grounding_many_distractors-95384c1760": {
+      "niche_targeted": "selection_grounding_many_distractors",
+      "generation": 1,
+      "parents": [
+        "bfcl_simple_selection",
+        "bfcl_parallel_composition"
+      ],
+      "hypothesis": "The agent can select the one relevant tool from several distractors and supply arguments grounded in the user request, without needing to compose multiple tool calls.",
+      "instances": 5
+    }
+  }
+}

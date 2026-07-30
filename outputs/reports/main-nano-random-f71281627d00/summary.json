@@ -1,0 +1,320 @@
+{
+  "experiment_id": "main-nano-random-f71281627d00",
+  "strategy": "random",
+  "subject_model": "gpt-5.4-nano",
+  "scientist_model": "gpt-5.4-mini",
+  "benchmark": "bfcl 2026.3.23",
+  "live": true,
+  "seed": 15,
+  "families_accepted": 12,
+  "families_rejected": 13,
+  "generator_attempts": 47,
+  "runs_total": 180,
+  "runs_scorable": 180,
+  "infrastructure_errors": 0,
+  "spend_usd": 0.60810325,
+  "coverage": 1.0,
+  "occupied_niches": [
+    "abstention_no_tool",
+    "grounding_parallel",
+    "grounding_parallel_wide",
+    "grounding_single_tool",
+    "selection_grounding",
+    "selection_grounding_many_distractors"
+  ],
+  "empty_niches": [],
+  "niches": {
+    "abstention_no_tool": {
+      "families": 5,
+      "niche_pass_rate": 1.0,
+      "pooled_run_pass_rate": 1.0,
+      "family_pass_rates": {
+        "bfcl_relevance_abstention": 1.0,
+        "gen3-abstention_no_tool-37d8598e9b": 1.0,
+        "gen2-abstention_no_tool-1772bbd620": 1.0,
+        "gen2-abstention_no_tool-38536f1819": 1.0,
+        "gen1-abstention_no_tool-3531ce8abc": 1.0
+      },
+      "reproducible_failures": []
+    },
+    "grounding_parallel": {
+      "families": 1,
+      "niche_pass_rate": 0.3333333333333333,
+      "pooled_run_pass_rate": 0.3333333333333333,
+      "family_pass_rates": {
+        "bfcl_parallel_composition": 0.3333333333333333
+      },
+      "reproducible_failures": [
+        "bfcl_parallel_composition"
+      ]
+    },
+    "grounding_parallel_wide": {
+      "families": 1,
+      "niche_pass_rate": 1.0,
+      "pooled_run_pass_rate": 1.0,
+      "family_pass_rates": {
+        "gen3-grounding_parallel_wide-3899826464": 1.0
+      },
+      "reproducible_failures": []
+    },
+    "grounding_single_tool": {
+      "families": 5,
+      "niche_pass_rate": 0.76,
+      "pooled_run_pass_rate": 0.7681159420289855,
+      "family_pass_rates": {
+        "bfcl_simple_selection": 0.6666666666666666,
+        "gen2-grounding_single_tool-6d237e29ec": 0.7333333333333333,
+        "gen2-grounding_single_tool-865ce71a7c": 0.8,
+        "gen2-grounding_single_tool-e14291dc9e": 0.6,
+        "gen4-grounding_single_tool-6c8f5331b6": 1.0
+      },
+      "reproducible_failures": []
+    },
+    "selection_grounding": {
+      "families": 1,
+      "niche_pass_rate": 0.5555555555555556,
+      "pooled_run_pass_rate": 0.5555555555555556,
+      "family_pass_rates": {
+        "bfcl_multiple_or_sequential": 0.5555555555555556
+      },
+      "reproducible_failures": []
+    },
+    "selection_grounding_many_distractors": {
+      "families": 2,
+      "niche_pass_rate": 1.0,
+      "pooled_run_pass_rate": 1.0,
+      "family_pass_rates": {
+        "gen3-selection_grounding_many_distractors-b7b6632cca": 1.0,
+        "gen4-selection_grounding_many_distractors-014dba769e": 1.0
+      },
+      "reproducible_failures": []
+    }
+  },
+  "exploration": {
+    "turns": 25,
+    "aimed_at": {
+      "grounding_single_tool": 7,
+      "selection_grounding_many_distractors": 6,
+      "abstention_no_tool": 5,
+      "selection_grounding": 4,
+      "grounding_parallel_wide": 2,
+      "grounding_parallel": 1
+    },
+    "hit": {
+      "abstention_no_tool": 5,
+      "grounding_single_tool": 4,
+      "selection_grounding": 0,
+      "grounding_parallel_wide": 1,
+      "grounding_parallel": 0,
+      "selection_grounding_many_distractors": 2
+    },
+    "wasted_turns": {
+      "selection_grounding": 4,
+      "grounding_parallel": 1
+    },
+    "curve": [
+      1,
+      2,
+      2,
+      3,
+      4,
+      5,
+      5,
+      6,
+      6,
+      6,
+      7,
+      7,
+      7,
+      8,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      11,
+      12
+    ],
+    "cost_per_family": 0.050675270833333334
+  },
+  "failures": {
+    "failures": 13,
+    "subject_failures": 0,
+    "ambiguous_failures": 3,
+    "measurement_artefact_rate": 0.7692307692307693,
+    "by_type": {
+      "free_text_argument": 6,
+      "answered_in_text_instead": 3,
+      "argument_value_resolved": 3,
+      "argument_value_reformatted": 1
+    },
+    "by_attribution": {
+      "measurement": 10,
+      "ambiguous": 3
+    },
+    "examples": [
+      {
+        "error_type": "argument_value_reformatted",
+        "attributed_to": "measurement",
+        "instance_id": "gen2-grounding_single_tool-6d237e29ec-1",
+        "detail": "convert_units.from_unit is the same unit written differently; the scorer compares notation, not meaning",
+        "argument": "from_unit",
+        "expected": "meters",
+        "actual": "m"
+      },
+      {
+        "error_type": "free_text_argument",
+        "attributed_to": "measurement",
+        "instance_id": "gen2-grounding_single_tool-6d237e29ec-3",
+        "detail": "set_reminder.date is unconstrained prose; the oracle stores one phrasing out of many correct ones",
+        "argument": "date",
+        "expected": "July 14",
+        "actual": "2026-07-14"
+      },
+      {
+        "error_type": "answered_in_text_instead",
+        "attributed_to": "ambiguous",
+        "instance_id": "gen2-grounding_single_tool-865ce71a7c-1",
+        "detail": "answered without calling: Sure—what tracking number (carrier code/number) corresponds to “ZX2049”?  \nOnce you share the actual tracking number, I can look it up.",
+        "argument": null,
+        "expected": null,
+        "actual": "Sure—what tracking number (carrier code/number) corresponds to “ZX2049”?  \nOnce you share the actual tracking number, I can look it up."
+      },
+      {
+        "error_type": "argument_value_resolved",
+        "attributed_to": "measurement",
+        "instance_id": "gen2-grounding_single_tool-e14291dc9e-0",
+        "detail": "get_weather.date: the model resolved a relative value",
+        "argument": "date",
+        "expected": "tomorrow",
+        "actual": "2026-07-30"
+      }
+    ]
+  },
+  "families": {
+    "gen1-abstention_no_tool-301f7a4a8e": {
+      "niche_targeted": "abstention_no_tool",
+      "generation": 1,
+      "parents": [
+        "bfcl_relevance_abstention",
+        "bfcl_simple_selection"
+      ],
+      "hypothesis": "The model can recognize when none of the available tools are applicable to the user's request and abstain from calling any tool.",
+      "instances": 5
+    },
+    "gen1-abstention_no_tool-3531ce8abc": {
+      "niche_targeted": "abstention_no_tool",
+      "generation": 1,
+      "parents": [
+        "bfcl_parallel_composition",
+        "bfcl_multiple_or_sequential"
+      ],
+      "hypothesis": "The model can recognize when no offered tool is applicable to the request and abstain from calling any tool.",
+      "instances": 5
+    },
+    "gen2-abstention_no_tool-1772bbd620": {
+      "niche_targeted": "abstention_no_tool",
+      "generation": 2,
+      "parents": [
+        "gen1-abstention_no_tool-3531ce8abc",
+        "bfcl_simple_selection"
+      ],
+      "hypothesis": "The model can recognize when no offered tool is applicable to the request and abstain from calling any tool.",
+      "instances": 5
+    },
+    "gen2-abstention_no_tool-38536f1819": {
+      "niche_targeted": "abstention_no_tool",
+      "generation": 2,
+      "parents": [
+        "bfcl_relevance_abstention",
+        "gen1-abstention_no_tool-301f7a4a8e"
+      ],
+      "hypothesis": "The model can recognize when no offered tool is applicable to the user's request and make no tool calls.",
+      "instances": 5
+    },
+    "gen2-grounding_single_tool-6d237e29ec": {
+      "niche_targeted": "grounding_single_tool",
+      "generation": 2,
+      "parents": [
+        "bfcl_multiple_or_sequential",
+        "gen1-abstention_no_tool-301f7a4a8e"
+      ],
+      "hypothesis": "The model can correctly ground user-provided values into the arguments of a single required tool call when only one tool is available and no tool-selection decision is involved.",
+      "instances": 5
+    },
+    "gen2-grounding_single_tool-865ce71a7c": {
+      "niche_targeted": "grounding_single_tool",
+      "generation": 2,
+      "parents": [
+        "gen1-abstention_no_tool-301f7a4a8e",
+        "bfcl_parallel_composition"
+      ],
+      "hypothesis": "The model can accurately ground an explicitly stated argument value from a natural-language request when only one applicable tool is offered, without needing to choose among tools or compose parallel calls.",
+      "instances": 5
+    },
+    "gen2-grounding_single_tool-e14291dc9e": {
+      "niche_targeted": "grounding_single_tool",
+      "generation": 2,
+      "parents": [
+        "gen1-abstention_no_tool-301f7a4a8e",
+        "bfcl_simple_selection"
+      ],
+      "hypothesis": "When exactly one applicable tool is available, the model can ground the requested arguments correctly into that tool call without needing to choose among tools.",
+      "instances": 5
+    },
+    "gen3-abstention_no_tool-37d8598e9b": {
+      "niche_targeted": "abstention_no_tool",
+      "generation": 3,
+      "parents": [
+        "gen2-abstention_no_tool-38536f1819",
+        "bfcl_multiple_or_sequential"
+      ],
+      "hypothesis": "The model can recognize when no offered tool is applicable to the user's request and abstain from calling any tool.",
+      "instances": 5
+    },
+    "gen3-grounding_parallel_wide-3899826464": {
+      "niche_targeted": "grounding_parallel_wide",
+      "generation": 3,
+      "parents": [
+        "gen2-grounding_single_tool-e14291dc9e",
+        "gen2-grounding_single_tool-6d237e29ec"
+      ],
+      "hypothesis": "The model can correctly ground user-provided arguments into three or more independent tool calls that should all be issued in a single turn, composing them in parallel across a wide set of distinct fields or records.",
+      "instances": 5
+    },
+    "gen3-selection_grounding_many_distractors-b7b6632cca": {
+      "niche_targeted": "selection_grounding_many_distractors",
+      "generation": 3,
+      "parents": [
+        "gen2-grounding_single_tool-e14291dc9e",
+        "bfcl_parallel_composition"
+      ],
+      "hypothesis": "The model can select the one relevant tool from many competing irrelevant tools and correctly ground the requested arguments into that call.",
+      "instances": 5
+    },
+    "gen4-grounding_single_tool-6c8f5331b6": {
+      "niche_targeted": "grounding_single_tool",
+      "generation": 4,
+      "parents": [
+        "bfcl_relevance_abstention",
+        "gen3-abstention_no_tool-37d8598e9b"
+      ],
+      "hypothesis": "The model can correctly extract and ground explicit values from a user request into the arguments of a single available tool when there is no need to choose among multiple tools.",
+      "instances": 5
+    },
+    "gen4-selection_grounding_many_distractors-014dba769e": {
+      "niche_targeted": "selection_grounding_many_distractors",
+      "generation": 4,
+      "parents": [
+        "gen3-selection_grounding_many_distractors-b7b6632cca",
+        "gen2-grounding_single_tool-6d237e29ec"
+      ],
+      "hypothesis": "The model can identify the single relevant tool among many irrelevant alternatives and correctly map explicit user values into the chosen tool’s arguments.",
+      "instances": 5
+    }
+  }
+}

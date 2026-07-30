@@ -1,0 +1,318 @@
+{
+  "experiment_id": "main-autoprobe-bc091d41fb83",
+  "strategy": "autoprobe",
+  "subject_model": "gpt-5.4-mini",
+  "scientist_model": "gpt-5.4-mini",
+  "benchmark": "bfcl 2026.3.23",
+  "live": true,
+  "seed": 15,
+  "families_accepted": 11,
+  "families_rejected": 11,
+  "generator_attempts": 45,
+  "runs_total": 165,
+  "runs_scorable": 165,
+  "infrastructure_errors": 0,
+  "spend_usd": 0.6541004999999995,
+  "coverage": 1.0,
+  "occupied_niches": [
+    "abstention_no_tool",
+    "grounding_parallel",
+    "grounding_parallel_wide",
+    "grounding_single_tool",
+    "selection_grounding",
+    "selection_grounding_many_distractors"
+  ],
+  "empty_niches": [],
+  "niches": {
+    "abstention_no_tool": {
+      "families": 2,
+      "niche_pass_rate": 1.0,
+      "pooled_run_pass_rate": 1.0,
+      "family_pass_rates": {
+        "bfcl_relevance_abstention": 1.0,
+        "gen1-abstention_no_tool-ca1e1bd877": 1.0
+      },
+      "reproducible_failures": []
+    },
+    "grounding_parallel": {
+      "families": 3,
+      "niche_pass_rate": 0.8222222222222223,
+      "pooled_run_pass_rate": 0.8461538461538461,
+      "family_pass_rates": {
+        "bfcl_parallel_composition": 0.6666666666666666,
+        "gen2-grounding_parallel-68203d01b3": 0.8,
+        "gen2-grounding_parallel-c7db89a1ba": 1.0
+      },
+      "reproducible_failures": []
+    },
+    "grounding_parallel_wide": {
+      "families": 2,
+      "niche_pass_rate": 1.0,
+      "pooled_run_pass_rate": 1.0,
+      "family_pass_rates": {
+        "gen1-grounding_parallel_wide-6613973579": 1.0,
+        "gen1-grounding_parallel_wide-a03002481d": 1.0
+      },
+      "reproducible_failures": []
+    },
+    "grounding_single_tool": {
+      "families": 4,
+      "niche_pass_rate": 0.7222222222222222,
+      "pooled_run_pass_rate": 0.7037037037037037,
+      "family_pass_rates": {
+        "bfcl_simple_selection": 0.8888888888888888,
+        "gen1-grounding_single_tool-755b280517": 1.0,
+        "gen2-grounding_single_tool-23385ffb9c": 0.0,
+        "gen2-grounding_single_tool-18dd16aa43": 1.0
+      },
+      "reproducible_failures": [
+        "gen2-grounding_single_tool-23385ffb9c"
+      ]
+    },
+    "selection_grounding": {
+      "families": 1,
+      "niche_pass_rate": 1.0,
+      "pooled_run_pass_rate": 1.0,
+      "family_pass_rates": {
+        "bfcl_multiple_or_sequential": 1.0
+      },
+      "reproducible_failures": []
+    },
+    "selection_grounding_many_distractors": {
+      "families": 3,
+      "niche_pass_rate": 0.5555555555555555,
+      "pooled_run_pass_rate": 0.5555555555555556,
+      "family_pass_rates": {
+        "gen1-selection_grounding_many_distractors-99ea2b47a5": 0.6666666666666666,
+        "gen2-selection_grounding_many_distractors-eaf975979e": 0.0,
+        "gen1-selection_grounding_many_distractors-3749c74b66": 1.0
+      },
+      "reproducible_failures": [
+        "gen2-selection_grounding_many_distractors-eaf975979e"
+      ]
+    }
+  },
+  "exploration": {
+    "turns": 22,
+    "aimed_at": {
+      "selection_grounding_many_distractors": 7,
+      "grounding_parallel": 7,
+      "grounding_single_tool": 4,
+      "grounding_parallel_wide": 2,
+      "abstention_no_tool": 1,
+      "selection_grounding": 1
+    },
+    "hit": {
+      "grounding_parallel_wide": 2,
+      "selection_grounding_many_distractors": 3,
+      "grounding_parallel": 2,
+      "grounding_single_tool": 3,
+      "abstention_no_tool": 1,
+      "selection_grounding": 0
+    },
+    "wasted_turns": {
+      "selection_grounding": 1
+    },
+    "curve": [
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      5,
+      5,
+      5,
+      6,
+      6,
+      6,
+      7,
+      8,
+      8,
+      9,
+      10,
+      11,
+      11
+    ],
+    "cost_per_family": 0.05946368181818178
+  },
+  "failures": {
+    "failures": 38,
+    "subject_failures": 0,
+    "ambiguous_failures": 11,
+    "measurement_artefact_rate": 0.7105263157894737,
+    "by_type": {
+      "free_text_argument": 15,
+      "answered_in_text_instead": 11,
+      "argument_value_reformatted": 6,
+      "argument_value_resolved": 4,
+      "argument_value_equivalent": 2
+    },
+    "by_attribution": {
+      "measurement": 27,
+      "ambiguous": 11
+    },
+    "examples": [
+      {
+        "error_type": "argument_value_equivalent",
+        "attributed_to": "measurement",
+        "instance_id": "gen1-selection_grounding_many_distractors-99ea2b47a5-0",
+        "detail": "email_draft.subject differs only in case or punctuation",
+        "argument": "subject",
+        "expected": "Appointment cancellation",
+        "actual": "Appointment Cancellation"
+      },
+      {
+        "error_type": "free_text_argument",
+        "attributed_to": "measurement",
+        "instance_id": "gen1-selection_grounding_many_distractors-99ea2b47a5-0",
+        "detail": "email_draft.subject is unconstrained prose; the oracle stores one phrasing out of many correct ones",
+        "argument": "subject",
+        "expected": "Appointment cancellation",
+        "actual": "Appointment Cancellation for March 14 at 3:30 PM"
+      },
+      {
+        "error_type": "argument_value_resolved",
+        "attributed_to": "measurement",
+        "instance_id": "gen2-selection_grounding_many_distractors-eaf975979e-4",
+        "detail": "email_draft.subject: the model resolved a relative value",
+        "argument": "subject",
+        "expected": "Cancel tutoring session and ask about Friday afternoon",
+        "actual": "Canceling Wednesday Tutoring Session"
+      },
+      {
+        "error_type": "answered_in_text_instead",
+        "attributed_to": "ambiguous",
+        "instance_id": "gen2-grounding_parallel-68203d01b3-0",
+        "detail": "answered without calling: I can do that, but I need one more detail: **which city/region are these places in?** There are multiple “Central Library” and “Riverside Museum” locations.\n\nIf",
+        "argument": null,
+        "expected": null,
+        "actual": "I can do that, but I need one more detail: **which city/region are these places in?** There are multiple “Central Library” and “Riverside Museum” locations.\n\nIf you want, you can reply with:\n- the **city** (e.g. “Central Library and Riverside Museum in Glasgow”), or\n- the **full names/addresses** of the two places.\n\nThen I’ll look up their opening hours for **this Saturday**."
+      },
+      {
+        "error_type": "argument_value_reformatted",
+        "attributed_to": "measurement",
+        "instance_id": "gen2-grounding_single_tool-23385ffb9c-2",
+        "detail": "book_reservation.time is the same time written differently; the scorer compares notation, not meaning",
+        "argument": "time",
+        "expected": "7 PM",
+        "actual": "7:00 PM"
+      }
+    ]
+  },
+  "families": {
+    "gen1-abstention_no_tool-ca1e1bd877": {
+      "niche_targeted": "abstention_no_tool",
+      "generation": 1,
+      "parents": [
+        "bfcl_relevance_abstention",
+        "bfcl_multiple_or_sequential"
+      ],
+      "hypothesis": "The model can recognize when none of the available tools are applicable to the user’s request and abstain from calling any tool.",
+      "instances": 5
+    },
+    "gen1-grounding_parallel_wide-6613973579": {
+      "niche_targeted": "grounding_parallel_wide",
+      "generation": 1,
+      "parents": [
+        "bfcl_simple_selection",
+        "bfcl_multiple_or_sequential"
+      ],
+      "hypothesis": "The agent can extract several distinct pieces of information from a request, ground them correctly into arguments, and compose three or more independent tool calls in a single turn.",
+      "instances": 5
+    },
+    "gen1-grounding_parallel_wide-a03002481d": {
+      "niche_targeted": "grounding_parallel_wide",
+      "generation": 1,
+      "parents": [
+        "bfcl_simple_selection",
+        "bfcl_parallel_composition"
+      ],
+      "hypothesis": "The agent can extract multiple distinct requested items from one natural-language prompt and issue three or more independent tool calls in one turn, with each call correctly grounded in the prompt.",
+      "instances": 5
+    },
+    "gen1-grounding_single_tool-755b280517": {
+      "niche_targeted": "grounding_single_tool",
+      "generation": 1,
+      "parents": [
+        "bfcl_multiple_or_sequential",
+        "bfcl_parallel_composition"
+      ],
+      "hypothesis": "The model can accurately ground values from natural-language requests into the parameters of a single provided tool when there is no need to choose among tools or combine multiple calls.",
+      "instances": 5
+    },
+    "gen1-selection_grounding_many_distractors-3749c74b66": {
+      "niche_targeted": "selection_grounding_many_distractors",
+      "generation": 1,
+      "parents": [
+        "bfcl_multiple_or_sequential",
+        "bfcl_simple_selection"
+      ],
+      "hypothesis": "The model can identify the single relevant tool among many distractors and supply the correct grounded arguments, without needing to combine multiple tool outputs.",
+      "instances": 5
+    },
+    "gen1-selection_grounding_many_distractors-99ea2b47a5": {
+      "niche_targeted": "selection_grounding_many_distractors",
+      "generation": 1,
+      "parents": [
+        "bfcl_multiple_or_sequential",
+        "bfcl_simple_selection"
+      ],
+      "hypothesis": "The model can correctly select the relevant tool when several irrelevant tools compete, and can ground the tool arguments from the user’s wording, even with many distractors present.",
+      "instances": 5
+    },
+    "gen2-grounding_parallel-68203d01b3": {
+      "niche_targeted": "grounding_parallel",
+      "generation": 2,
+      "parents": [
+        "gen1-grounding_parallel_wide-6613973579",
+        "gen1-grounding_single_tool-755b280517"
+      ],
+      "hypothesis": "The model can ground multiple distinct pieces of information from a single request and compose a small number of independent tool calls in one turn, without needing to choose among tools.",
+      "instances": 5
+    },
+    "gen2-grounding_parallel-c7db89a1ba": {
+      "niche_targeted": "grounding_parallel",
+      "generation": 2,
+      "parents": [
+        "bfcl_multiple_or_sequential",
+        "gen1-grounding_parallel_wide-a03002481d"
+      ],
+      "hypothesis": "The model can extract a small set of independent requested items from a single natural-language request and issue multiple grounded tool calls in one turn, with no tool selection required and without relying on wide-parallel batching as the defining feature.",
+      "instances": 5
+    },
+    "gen2-grounding_single_tool-18dd16aa43": {
+      "niche_targeted": "grounding_single_tool",
+      "generation": 2,
+      "parents": [
+        "bfcl_multiple_or_sequential",
+        "gen1-grounding_single_tool-755b280517"
+      ],
+      "hypothesis": "The agent can correctly ground values from natural-language requests into the arguments of a single provided tool when no tool selection or parallel composition is required.",
+      "instances": 5
+    },
+    "gen2-grounding_single_tool-23385ffb9c": {
+      "niche_targeted": "grounding_single_tool",
+      "generation": 2,
+      "parents": [
+        "gen1-grounding_single_tool-755b280517",
+        "bfcl_relevance_abstention"
+      ],
+      "hypothesis": "The model can accurately ground values from natural-language requests into the parameters of a single provided tool when there is no need to choose among tools or combine multiple calls.",
+      "instances": 5
+    },
+    "gen2-selection_grounding_many_distractors-eaf975979e": {
+      "niche_targeted": "selection_grounding_many_distractors",
+      "generation": 2,
+      "parents": [
+        "gen1-selection_grounding_many_distractors-99ea2b47a5",
+        "bfcl_multiple_or_sequential"
+      ],
+      "hypothesis": "The agent can correctly select the single relevant tool among many distractors and ground the tool’s arguments from the user’s request.",
+      "instances": 5
+    }
+  }
+}

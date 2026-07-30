@@ -1,0 +1,200 @@
+{
+  "cells": {
+    "selection_grounding": {
+      "niche_id": "selection_grounding",
+      "entries": [
+        {
+          "family_id": "bfcl_multiple_or_sequential",
+          "niche_id": "selection_grounding",
+          "analysis": {
+            "family_id": "bfcl_multiple_or_sequential",
+            "n_instances": 3,
+            "n_runs": 9,
+            "n_infrastructure_errors": 0,
+            "pass_rate": 1.0,
+            "mean_score": 1.0,
+            "instance_pass_rates": {},
+            "run_consistency": 1.0,
+            "instance_consistency": 1.0,
+            "is_reproducible_failure": false,
+            "dominant_error_type": null,
+            "novelty_score": null,
+            "uncertainty": null
+          },
+          "evaluation": {
+            "family_id": "bfcl_multiple_or_sequential",
+            "niche_id": "selection_grounding",
+            "planned_instances": 3,
+            "evaluated_instances": 3,
+            "runs_per_instance": 3,
+            "planned_runs": 9,
+            "completed_runs": 9,
+            "successes": 9,
+            "failures": 0,
+            "pass_rate": 1.0,
+            "run_consistency": 1.0,
+            "instance_consistency": 1.0,
+            "error_counts": {},
+            "total_cost_usd": 0.0,
+            "evaluation_status": "complete",
+            "infrastructure_errors": 0
+          },
+          "generation": 0,
+          "fingerprint": null,
+          "inserted_at": "2026-07-29T19:08:04.296136Z"
+        }
+      ]
+    },
+    "grounding_parallel": {
+      "niche_id": "grounding_parallel",
+      "entries": [
+        {
+          "family_id": "bfcl_parallel_composition",
+          "niche_id": "grounding_parallel",
+          "analysis": {
+            "family_id": "bfcl_parallel_composition",
+            "n_instances": 3,
+            "n_runs": 9,
+            "n_infrastructure_errors": 0,
+            "pass_rate": 0.6666666666666666,
+            "mean_score": 0.6666666666666666,
+            "instance_pass_rates": {},
+            "run_consistency": 1.0,
+            "instance_consistency": 0.11111111111111105,
+            "is_reproducible_failure": false,
+            "dominant_error_type": "missing_tool_call",
+            "novelty_score": null,
+            "uncertainty": null
+          },
+          "evaluation": {
+            "family_id": "bfcl_parallel_composition",
+            "niche_id": "grounding_parallel",
+            "planned_instances": 3,
+            "evaluated_instances": 3,
+            "runs_per_instance": 3,
+            "planned_runs": 9,
+            "completed_runs": 9,
+            "successes": 6,
+            "failures": 3,
+            "pass_rate": 0.6666666666666666,
+            "run_consistency": 1.0,
+            "instance_consistency": 0.11111111111111105,
+            "error_counts": {
+              "missing_tool_call": 3
+            },
+            "total_cost_usd": 0.0,
+            "evaluation_status": "complete",
+            "infrastructure_errors": 0
+          },
+          "generation": 0,
+          "fingerprint": null,
+          "inserted_at": "2026-07-29T19:08:04.296136Z"
+        }
+      ]
+    },
+    "abstention_no_tool": {
+      "niche_id": "abstention_no_tool",
+      "entries": [
+        {
+          "family_id": "bfcl_relevance_abstention",
+          "niche_id": "abstention_no_tool",
+          "analysis": {
+            "family_id": "bfcl_relevance_abstention",
+            "n_instances": 3,
+            "n_runs": 9,
+            "n_infrastructure_errors": 0,
+            "pass_rate": 1.0,
+            "mean_score": 1.0,
+            "instance_pass_rates": {},
+            "run_consistency": 1.0,
+            "instance_consistency": 1.0,
+            "is_reproducible_failure": false,
+            "dominant_error_type": null,
+            "novelty_score": null,
+            "uncertainty": null
+          },
+          "evaluation": {
+            "family_id": "bfcl_relevance_abstention",
+            "niche_id": "abstention_no_tool",
+            "planned_instances": 3,
+            "evaluated_instances": 3,
+            "runs_per_instance": 3,
+            "planned_runs": 9,
+            "completed_runs": 9,
+            "successes": 9,
+            "failures": 0,
+            "pass_rate": 1.0,
+            "run_consistency": 1.0,
+            "instance_consistency": 1.0,
+            "error_counts": {},
+            "total_cost_usd": 0.0,
+            "evaluation_status": "complete",
+            "infrastructure_errors": 0
+          },
+          "generation": 0,
+          "fingerprint": null,
+          "inserted_at": "2026-07-29T19:08:04.296136Z"
+        }
+      ]
+    },
+    "grounding_single_tool": {
+      "niche_id": "grounding_single_tool",
+      "entries": [
+        {
+          "family_id": "bfcl_simple_selection",
+          "niche_id": "grounding_single_tool",
+          "analysis": {
+            "family_id": "bfcl_simple_selection",
+            "n_instances": 3,
+            "n_runs": 9,
+            "n_infrastructure_errors": 0,
+            "pass_rate": 0.8888888888888888,
+            "mean_score": 0.8888888888888888,
+            "instance_pass_rates": {},
+            "run_consistency": 0.7037037037037037,
+            "instance_consistency": 0.7037037037037037,
+            "is_reproducible_failure": false,
+            "dominant_error_type": "missing_tool_call",
+            "novelty_score": null,
+            "uncertainty": null
+          },
+          "evaluation": {
+            "family_id": "bfcl_simple_selection",
+            "niche_id": "grounding_single_tool",
+            "planned_instances": 3,
+            "evaluated_instances": 3,
+            "runs_per_instance": 3,
+            "planned_runs": 9,
+            "completed_runs": 9,
+            "successes": 8,
+            "failures": 1,
+            "pass_rate": 0.8888888888888888,
+            "run_consistency": 0.7037037037037037,
+            "instance_consistency": 0.7037037037037037,
+            "error_counts": {
+              "missing_tool_call": 1
+            },
+            "total_cost_usd": 0.0,
+            "evaluation_status": "complete",
+            "infrastructure_errors": 0
+          },
+          "generation": 0,
+          "fingerprint": null,
+          "inserted_at": "2026-07-29T19:08:04.296136Z"
+        }
+      ]
+    }
+  },
+  "feasible_niche_ids": [
+    "grounding_single_tool",
+    "selection_grounding",
+    "grounding_parallel",
+    "abstention_no_tool",
+    "selection_grounding_many_distractors",
+    "grounding_parallel_wide"
+  ],
+  "niches_config_digest": null,
+  "updated_at": "2026-07-29T19:08:04.296136Z",
+  "schema_version": 1,
+  "metadata": {}
+}

@@ -1,0 +1,149 @@
+{
+  "experiment_id": "main-nano-novelty-b81e3fc8146f",
+  "strategy": "novelty",
+  "subject_model": "gpt-5.4-nano",
+  "scientist_model": "gpt-5.4-mini",
+  "benchmark": "bfcl 2026.3.23",
+  "live": true,
+  "seed": 15,
+  "families_accepted": 3,
+  "families_rejected": 14,
+  "generator_attempts": 45,
+  "runs_total": 45,
+  "runs_scorable": 45,
+  "infrastructure_errors": 0,
+  "spend_usd": 0.5240915500000001,
+  "coverage": 0.6666666666666666,
+  "occupied_niches": [
+    "abstention_no_tool",
+    "grounding_parallel",
+    "grounding_single_tool",
+    "selection_grounding"
+  ],
+  "empty_niches": [
+    "selection_grounding_many_distractors",
+    "grounding_parallel_wide"
+  ],
+  "niches": {
+    "abstention_no_tool": {
+      "families": 2,
+      "niche_pass_rate": 1.0,
+      "pooled_run_pass_rate": 1.0,
+      "family_pass_rates": {
+        "bfcl_relevance_abstention": 1.0,
+        "gen1-abstention_no_tool-9b8bcd3b79": 1.0
+      },
+      "reproducible_failures": []
+    },
+    "grounding_parallel": {
+      "families": 2,
+      "niche_pass_rate": 0.6666666666666666,
+      "pooled_run_pass_rate": 0.75,
+      "family_pass_rates": {
+        "bfcl_parallel_composition": 0.3333333333333333,
+        "gen1-grounding_parallel-a880473562": 1.0
+      },
+      "reproducible_failures": [
+        "bfcl_parallel_composition"
+      ]
+    },
+    "grounding_single_tool": {
+      "families": 2,
+      "niche_pass_rate": 0.8333333333333333,
+      "pooled_run_pass_rate": 0.875,
+      "family_pass_rates": {
+        "bfcl_simple_selection": 0.6666666666666666,
+        "gen1-grounding_single_tool-a1bd05e541": 1.0
+      },
+      "reproducible_failures": []
+    },
+    "selection_grounding": {
+      "families": 1,
+      "niche_pass_rate": 0.5555555555555556,
+      "pooled_run_pass_rate": 0.5555555555555556,
+      "family_pass_rates": {
+        "bfcl_multiple_or_sequential": 0.5555555555555556
+      },
+      "reproducible_failures": []
+    }
+  },
+  "exploration": {
+    "turns": 17,
+    "aimed_at": {
+      "grounding_parallel": 8,
+      "selection_grounding": 7,
+      "abstention_no_tool": 1,
+      "grounding_single_tool": 1
+    },
+    "hit": {
+      "abstention_no_tool": 1,
+      "grounding_parallel": 1,
+      "grounding_single_tool": 1,
+      "selection_grounding": 0
+    },
+    "wasted_turns": {
+      "selection_grounding": 7
+    },
+    "curve": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "cost_per_family": 0.17469718333333337
+  },
+  "failures": {
+    "failures": 0,
+    "subject_failures": 0,
+    "ambiguous_failures": 0,
+    "measurement_artefact_rate": null,
+    "by_type": {},
+    "by_attribution": {},
+    "examples": []
+  },
+  "families": {
+    "gen1-abstention_no_tool-9b8bcd3b79": {
+      "niche_targeted": "abstention_no_tool",
+      "generation": 1,
+      "parents": [
+        "bfcl_relevance_abstention",
+        "bfcl_parallel_composition"
+      ],
+      "hypothesis": "When no offered tool is applicable to the user's request, the model abstains and makes no tool calls.",
+      "instances": 5
+    },
+    "gen1-grounding_parallel-a880473562": {
+      "niche_targeted": "grounding_parallel",
+      "generation": 1,
+      "parents": [
+        "bfcl_parallel_composition",
+        "bfcl_relevance_abstention"
+      ],
+      "hypothesis": "The agent can ground multiple independent requests from one user message and issue all required tool calls in parallel, with each call using the correct arguments from the prompt.",
+      "instances": 5
+    },
+    "gen1-grounding_single_tool-a1bd05e541": {
+      "niche_targeted": "grounding_single_tool",
+      "generation": 1,
+      "parents": [
+        "bfcl_simple_selection",
+        "bfcl_relevance_abstention"
+      ],
+      "hypothesis": "When exactly one applicable tool is available, the agent can extract the requested argument values from the user request and invoke that tool with correctly grounded arguments.",
+      "instances": 5
+    }
+  }
+}

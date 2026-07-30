@@ -1,0 +1,15 @@
+{
+  "cells": {},
+  "feasible_niche_ids": [
+    "grounding_single_tool",
+    "selection_grounding",
+    "grounding_parallel",
+    "abstention_no_tool",
+    "selection_grounding_many_distractors",
+    "grounding_parallel_wide"
+  ],
+  "niches_config_digest": null,
+  "updated_at": "2026-07-30T08:25:15.238050Z",
+  "schema_version": 1,
+  "metadata": {}
+}

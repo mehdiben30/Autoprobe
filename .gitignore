@@ -21,6 +21,29 @@ venv/
 # Benchmark data is downloaded, never committed (see Phase 4).
 data/
 
-# Experiment outputs are reproducible artefacts, not source.
+# Experiment outputs. Raw run data is excluded -- trajectories, ledgers and
+# checkpoints run to several megabytes per experiment and are regenerable from
+# the configs. Derived results are NOT: they are the findings, they are small,
+# and a repository whose results are invisible is a weaker artefact than one
+# where a reader can see what the runs produced without re-running them.
 outputs/*
 !outputs/.gitkeep
+
+# Frozen initial archives. Each carries the digest that every run in a group is
+# checked against, so reproduction is not possible without them.
+!outputs/archives/
+
+# Generated reports and figures, per experiment.
+!outputs/reports/
+
+# The replicated experiment: its manifest and its analysis, not its trajectories.
+!outputs/calibrated_nano_replicated/
+outputs/calibrated_nano_replicated/*
+!outputs/calibrated_nano_replicated/experiment_manifest.json
+!outputs/calibrated_nano_replicated/aggregate/
+!outputs/calibrated_nano_replicated/report_inputs/
+
+# The seed bank stays out: it is normalised BFCL content, and BFCL is downloaded
+# under its own licence rather than redistributed here. `autoprobe build-seeds`
+# rebuilds it.
+outputs/seeds/

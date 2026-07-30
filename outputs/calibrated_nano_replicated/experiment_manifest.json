@@ -1,0 +1,27 @@
+{
+  "name": "calibrated_nano_replicated",
+  "repetitions": 5,
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "strategies": [
+    "random",
+    "novelty",
+    "acquisition"
+  ],
+  "total_runs": 15,
+  "config_digest": "ef702cda89143773e6c1b0fe4f18b131c5ef2c15bd915d931748877296ee817d",
+  "initial_archive_digest": "19169ac7221d5c322cc9fbfc84d891a5",
+  "initial_archive_path": "outputs/archives/nano/initial_archive.json",
+  "generator_model": "gpt-5.4-mini",
+  "subject_model": "gpt-5.4-nano",
+  "max_cost_per_strategy_run_usd": 0.8,
+  "max_total_cost_usd": 12.0,
+  "autoprobe_version": "0.1.0",
+  "created_at": "2026-07-30T08:48:46.830483+00:00",
+  "schema_version": 1
+}
